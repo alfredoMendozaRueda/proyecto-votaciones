@@ -2,16 +2,48 @@
   "meta": {
     "name": "Kanri (管理)",
     "nombre_significado": "Kanri (kanji 管理) significa 'gestion' o 'administracion' en japones: gestion de proyectos, sesiones, repositorios y contenedores desde un solo sitio.",
-    "nombre_alternativas": ["Kantoku (監督, supervisor: encaja con supervisar agentes de IA)", "Unei (運営, operacion y gestion)", "Tokatsu (統括, coordinacion general)", "Shikiri (仕切り, llevar las riendas)"],
-    "version_spec": "0.2.0-borrador",
+    "nombre_alternativas": [
+      "Kantoku (監督, supervisor: encaja con supervisar agentes de IA)",
+      "Unei (運営, operacion y gestion)",
+      "Tokatsu (統括, coordinacion general)",
+      "Shikiri (仕切り, llevar las riendas)"
+    ],
+    "version_spec": "0.3.0-borrador",
     "fecha": "2026-12-04",
     "idioma_documento": "es",
-    "estado": "borrador: pendiente de aprobacion del usuario antes de programar nada",
+    "estado": "borrador aprobado para empezar: fase 0 en curso",
     "historial_de_cambios": [
-      { "version": "0.2.0", "fecha": "2026-12-04", "cambios": ["Nombre del IDE: Kanri (管理).", "Sin API de Claude: el IDE usa el Claude Code instalado en el equipo con su sesion ya iniciada; se elimina el motor 'anthropic-api' y toda clave de API.", "Nueva seccion 'motor_ia' con la deteccion del Claude instalado.", "Decisiones D1 y D5 resueltas."] },
-      { "version": "0.1.0", "fecha": "2026-12-04", "cambios": ["Primer borrador completo."] }
+      {
+        "version": "0.3.0",
+        "fecha": "2026-12-04",
+        "cambios": [
+          "Ejecucion hibrida: cada sesion corre en el PC o en la nube de Claude y puede pasar de un sitio a otro (nueva seccion 'ejecucion_hibrida').",
+          "Movil: se usa la app de Claude (sesiones de nube siempre; las del PC con Remote Control). Se descarta una app movil propia.",
+          "Decisiones D2, D3, D4, D6, D7, D8, D9 y D10 resueltas.",
+          "Atajos de modos con Ctrl+Shift+1/2/3: Ctrl+Alt+numero es AltGr en el teclado espanol (| @ #).",
+          "Nuevas funcionalidades AI-23 a AI-27 y riesgos R13 y R14.",
+          "Fase 0 ampliada con la comprobacion del CLI (--cloud, --teleport, --remote-control) y del entorno de nube."
+        ]
+      },
+      {
+        "version": "0.2.0",
+        "fecha": "2026-12-04",
+        "cambios": [
+          "Nombre del IDE: Kanri (管理).",
+          "Sin API de Claude: el IDE usa el Claude Code instalado en el equipo con su sesion ya iniciada; se elimina el motor 'anthropic-api' y toda clave de API.",
+          "Nueva seccion 'motor_ia' con la deteccion del Claude instalado.",
+          "Decisiones D1 y D5 resueltas."
+        ]
+      },
+      {
+        "version": "0.1.0",
+        "fecha": "2026-12-04",
+        "cambios": [
+          "Primer borrador completo."
+        ]
+      }
     ],
-    "autor": "Claude (Sonnet 5.5) junto con el usuario",
+    "autor": "Claude junto con el usuario",
     "convenciones": {
       "decided_by": "user = lo decidio el usuario; claude_proposal = propuesta mia que el usuario puede cambiar",
       "priority": "P0 = imprescindible para la v1; P1 = importante, v1 si cabe; P2 = mejora posterior",
@@ -19,7 +51,6 @@
       "estimaciones": "Son estimaciones mias de tiempo de trabajo efectivo, sin contar tus pruebas ni tus correcciones. La fase de IA es la mas incierta."
     }
   },
-
   "intencion": {
     "resumen": "Un IDE de escritorio para Windows, parecido a PhpStorm en uso (editor con colores e indentacion, git visual con merge, botones de gulp y webpack, buscador de archivos y de texto, atajos de teclado) pero ligero, y centrado en trabajar con varias sesiones de IA a la vez sobre varios proyectos.",
     "por_que": [
@@ -28,7 +59,10 @@
       "Los proyectos viven en WSL con Docker; abrirlos desde Windows por \\\\wsl$ es lento.",
       "Quiere una sola herramienta bonita y facil que junte editor, git, ejecucion, Docker y sesiones de IA."
     ],
-    "usuarios": ["Alfredo (uso de trabajo con WSL + Docker)", "Alfredo (uso personal sin WSL)"],
+    "usuarios": [
+      "Alfredo (uso de trabajo con WSL + Docker)",
+      "Alfredo (uso personal sin WSL)"
+    ],
     "objetivos": [
       "Consumo de RAM del IDE en Windows entre 400 y 500 MB (objetivo duro: 450 MB en uso normal).",
       "Ver y editar codigo con colores, tabs e indentacion respetada exactamente.",
@@ -61,7 +95,6 @@
       "Lanzar gulp y webpack con un clic y ver errores clicables hasta el archivo y la linea."
     ]
   },
-
   "entorno_del_usuario": {
     "nota": "Datos medidos en la maquina el 2026-12-04. Sirven para dimensionar, no son requisitos.",
     "hardware": {
@@ -75,31 +108,89 @@
       "permisos": "Sin administrador (diskpart y Optimize-VHD no disponibles)"
     },
     "wsl": {
-      "distros": ["Ubuntu-24.04 (por defecto)", "docker-desktop"],
-      "wslconfig": { "memory": "5GB", "processors": 4, "swap": "4GB", "autoMemoryReclaim": "dropcache", "sparseVhd": true },
+      "distros": [
+        "Ubuntu-24.04 (por defecto)",
+        "docker-desktop"
+      ],
+      "wslconfig": {
+        "memory": "5GB",
+        "processors": 4,
+        "swap": "4GB",
+        "autoMemoryReclaim": "dropcache",
+        "sparseVhd": true
+      },
       "ram_vista_dentro": "4,9 GB totales, ~2,8 GB usados",
-      "herramientas_faltantes": ["ripgrep (rg)", "node fuera de nvm (solo via ~/.nvm)", "php", "composer", "gulp global"],
-      "herramientas_presentes": ["git 2.x", "docker CLI (Docker Desktop)", "nvm", "claude CLI (proceso ~390 MB por sesion viva)"]
+      "herramientas_faltantes": [
+        "ripgrep (rg)",
+        "node fuera de nvm (solo via ~/.nvm)",
+        "php",
+        "composer",
+        "gulp global"
+      ],
+      "herramientas_presentes": [
+        "git 2.x",
+        "docker CLI (Docker Desktop)",
+        "nvm",
+        "claude CLI (proceso ~390 MB por sesion viva)"
+      ]
     },
     "proyectos_en_wsl": {
       "raiz": "/home/alfredomendoza/gv",
-      "repos": ["ett (1,5 GB)", "levantina (1,6 GB)", "remax", "infrastructure", "remax-ab-pro", "remax-fix-fee", "remax-merge-base", "remax-merge-test"],
+      "repos": [
+        "ett (1,5 GB)",
+        "levantina (1,6 GB)",
+        "remax",
+        "infrastructure",
+        "remax-ab-pro",
+        "remax-fix-fee",
+        "remax-merge-base",
+        "remax-merge-test"
+      ],
       "observacion": "Los cuatro remax-* parecen worktrees o copias para pruebas de merge: el IDE debe tratar bien los worktrees de git."
     },
     "docker_en_wsl": {
-      "contenedores": ["gv-infra-traefik (80/443)", "gv-infra-database (MySQL 3307, ~620 MB)", "gv-infra-binlog", "gv-infra-kioku (Valkey)", "gv-infra-docker-proxy", "gv-infra-wsl-boot", "remax-pro-mirror (MySQL)", "remax-action-core-webserver", "levantina-hub-webserver", "ett-central-webserver"],
-      "volumenes_relevantes": ["docker_mysqldata ~10,4 GB", "remax-pro-mirror-data ~6,6 GB", "*_vendors (~300-400 MB cada uno)"],
+      "contenedores": [
+        "gv-infra-traefik (80/443)",
+        "gv-infra-database (MySQL 3307, ~620 MB)",
+        "gv-infra-binlog",
+        "gv-infra-kioku (Valkey)",
+        "gv-infra-docker-proxy",
+        "gv-infra-wsl-boot",
+        "remax-pro-mirror (MySQL)",
+        "remax-action-core-webserver",
+        "levantina-hub-webserver",
+        "ett-central-webserver"
+      ],
+      "volumenes_relevantes": [
+        "docker_mysqldata ~10,4 GB",
+        "remax-pro-mirror-data ~6,6 GB",
+        "*_vendors (~300-400 MB cada uno)"
+      ],
       "incidencias_vistas": "Contenedores terminados con codigo 137 (falta de memoria) y volcados wsl-crashes de 866 MB."
     },
     "apps_que_el_ide_podria_sustituir": [
-      { "app": "PhpStorm", "ram_mb": 1710 },
-      { "app": "Claude desktop", "ram_mb": 2201, "condicion": "solo si las sesiones viven en el IDE" },
-      { "app": "DBeaver", "ram_mb": 464, "condicion": "solo si se implementa el panel SQL (mejora P2)" },
-      { "app": "Postman", "disco_gb": 2.0, "condicion": "solo si se implementa el cliente HTTP (mejora P2)" }
+      {
+        "app": "PhpStorm",
+        "ram_mb": 1710
+      },
+      {
+        "app": "Claude desktop",
+        "ram_mb": 2201,
+        "condicion": "solo si las sesiones viven en el IDE"
+      },
+      {
+        "app": "DBeaver",
+        "ram_mb": 464,
+        "condicion": "solo si se implementa el panel SQL (mejora P2)"
+      },
+      {
+        "app": "Postman",
+        "disco_gb": 2.0,
+        "condicion": "solo si se implementa el cliente HTTP (mejora P2)"
+      }
     ],
     "sesiones_ia_existentes": "~50 sesiones guardadas en ~/.claude/projects (2,6 GB); solo 1 viva a la vez en la medicion. El IDE deberia poder importarlas/listarlas."
   },
-
   "modos_de_uso": {
     "nota": "Un 'perfil' agrupa un modo, ajustes, rutas y sesiones. Los perfiles no comparten datos para no mezclar trabajo y vida personal.",
     "perfiles": [
@@ -133,19 +224,73 @@
         "ai: crear/reanudar/parar sesiones, stream de eventos, permisos",
         "sys: memoria, cpu, procesos, rutas, shells disponibles"
       ],
-      "implementaciones": ["WslProvider (servicio Node dentro de WSL por WebSocket)", "LocalProvider (utility process de Electron en Windows)", "SshProvider (mejora P2, mismo contrato)"]
+      "implementaciones": [
+        "WslProvider (servicio Node dentro de WSL por WebSocket)",
+        "LocalProvider (utility process de Electron en Windows)",
+        "SshProvider (mejora P2, mismo contrato)"
+      ]
     },
     "matriz_de_capacidades": [
-      { "capacidad": "Editor, tabs, colores, indentacion", "trabajo_wsl": "si", "personal_local": "si", "diferencia": "ninguna" },
-      { "capacidad": "Archivos", "trabajo_wsl": "via servicio en WSL (disco ext4 nativo)", "personal_local": "fs de Windows directo", "diferencia": "en local no hay traduccion de rutas" },
-      { "capacidad": "Git", "trabajo_wsl": "git de WSL", "personal_local": "git.exe del sistema o portable incluido", "diferencia": "CRLF/LF y credenciales (en WSL se usa Git Credential Manager de Windows si esta)" },
-      { "capacidad": "Busqueda de texto", "trabajo_wsl": "ripgrep estatico en ~/.ide/bin (sin sudo)", "personal_local": "rg.exe incluido en la app", "diferencia": "ninguna visible" },
-      { "capacidad": "Vigilar cambios en disco", "trabajo_wsl": "inotify (aviso si max_user_watches es bajo)", "personal_local": "ReadDirectoryChangesW via @parcel/watcher", "diferencia": "limites y exclusiones distintas" },
-      { "capacidad": "Gulp / npx webpack", "trabajo_wsl": "node de nvm en WSL", "personal_local": "node del sistema, Volta o nvm-windows; shell PowerShell o cmd", "diferencia": "seleccion de runtime y shell" },
-      { "capacidad": "Docker", "trabajo_wsl": "socket /var/run/docker.sock de Docker Desktop integrado", "personal_local": "named pipe //./pipe/docker_engine si Docker Desktop esta; si no, pestana desactivada", "diferencia": "opcional en local" },
-      { "capacidad": "Sesiones de IA", "trabajo_wsl": "Claude Code instalado dentro de WSL", "personal_local": "Claude Code instalado en Windows (o el que trae la app de escritorio de Claude)", "diferencia": "solo la ruta del ejecutable; en ambos modos se usa la sesion de Claude ya iniciada en el equipo, sin API ni claves" },
-      { "capacidad": "Presupuesto de memoria WSL", "trabajo_wsl": "vigilado y mostrado", "personal_local": "no aplica", "diferencia": "en local se vigila la RAM de Windows" },
-      { "capacidad": "Instalacion sin administrador", "trabajo_wsl": "si (el servicio se copia a ~/.ide)", "personal_local": "si (instalador por usuario)", "diferencia": "ninguna" }
+      {
+        "capacidad": "Editor, tabs, colores, indentacion",
+        "trabajo_wsl": "si",
+        "personal_local": "si",
+        "diferencia": "ninguna"
+      },
+      {
+        "capacidad": "Archivos",
+        "trabajo_wsl": "via servicio en WSL (disco ext4 nativo)",
+        "personal_local": "fs de Windows directo",
+        "diferencia": "en local no hay traduccion de rutas"
+      },
+      {
+        "capacidad": "Git",
+        "trabajo_wsl": "git de WSL",
+        "personal_local": "git.exe del sistema o portable incluido",
+        "diferencia": "CRLF/LF y credenciales (en WSL se usa Git Credential Manager de Windows si esta)"
+      },
+      {
+        "capacidad": "Busqueda de texto",
+        "trabajo_wsl": "ripgrep estatico en ~/.ide/bin (sin sudo)",
+        "personal_local": "rg.exe incluido en la app",
+        "diferencia": "ninguna visible"
+      },
+      {
+        "capacidad": "Vigilar cambios en disco",
+        "trabajo_wsl": "inotify (aviso si max_user_watches es bajo)",
+        "personal_local": "ReadDirectoryChangesW via @parcel/watcher",
+        "diferencia": "limites y exclusiones distintas"
+      },
+      {
+        "capacidad": "Gulp / npx webpack",
+        "trabajo_wsl": "node de nvm en WSL",
+        "personal_local": "node del sistema, Volta o nvm-windows; shell PowerShell o cmd",
+        "diferencia": "seleccion de runtime y shell"
+      },
+      {
+        "capacidad": "Docker",
+        "trabajo_wsl": "socket /var/run/docker.sock de Docker Desktop integrado",
+        "personal_local": "named pipe //./pipe/docker_engine si Docker Desktop esta; si no, pestana desactivada",
+        "diferencia": "opcional en local"
+      },
+      {
+        "capacidad": "Sesiones de IA",
+        "trabajo_wsl": "Claude Code instalado dentro de WSL",
+        "personal_local": "Claude Code instalado en Windows (o el que trae la app de escritorio de Claude)",
+        "diferencia": "solo la ruta del ejecutable; en ambos modos se usa la sesion de Claude ya iniciada en el equipo, sin API ni claves"
+      },
+      {
+        "capacidad": "Presupuesto de memoria WSL",
+        "trabajo_wsl": "vigilado y mostrado",
+        "personal_local": "no aplica",
+        "diferencia": "en local se vigila la RAM de Windows"
+      },
+      {
+        "capacidad": "Instalacion sin administrador",
+        "trabajo_wsl": "si (el servicio se copia a ~/.ide)",
+        "personal_local": "si (instalador por usuario)",
+        "diferencia": "ninguna"
+      }
     ],
     "perfil_personal_detalles": {
       "aislamiento": "Claves, historial de sesiones, proyectos recientes y ajustes en %APPDATA%\\<nombre-ide>\\profiles\\personal\\, sin ver nada del perfil trabajo.",
@@ -155,14 +300,38 @@
       "instalacion_sin_wsl": "Puede instalarse y usarse en un equipo sin WSL: el perfil trabajo queda desactivado y se explica por que."
     }
   },
-
   "arquitectura": {
     "procesos": [
-      { "id": "main", "tecnologia": "Electron main (TypeScript)", "responsabilidad": "ventanas, menus, perfiles, ciclo de vida de servicios, almacen seguro, auto-arranque", "ram_objetivo_mb": 60 },
-      { "id": "renderer", "tecnologia": "Chromium + UI ligera (Preact + signals)", "responsabilidad": "toda la interfaz; Monaco cargado bajo demanda", "ram_objetivo_mb": "250-330" },
-      { "id": "local_host", "tecnologia": "Electron utility process (Node)", "responsabilidad": "LocalProvider: git, rg, tareas, sesiones de IA en modo personal", "ram_objetivo_mb": 50 },
-      { "id": "ided", "tecnologia": "Servicio Node dentro de WSL", "responsabilidad": "WslProvider: igual que local_host pero en Linux, un solo proceso para todo", "ram_objetivo_mb": "60-80" },
-      { "id": "sesion_ia", "tecnologia": "Proceso 'claude' (uno por sesion activa)", "responsabilidad": "motor de IA", "ram_objetivo_mb": "200-300 por sesion (fuera del presupuesto del IDE)" }
+      {
+        "id": "main",
+        "tecnologia": "Electron main (TypeScript)",
+        "responsabilidad": "ventanas, menus, perfiles, ciclo de vida de servicios, almacen seguro, auto-arranque",
+        "ram_objetivo_mb": 60
+      },
+      {
+        "id": "renderer",
+        "tecnologia": "Chromium + UI ligera (Preact + signals)",
+        "responsabilidad": "toda la interfaz; Monaco cargado bajo demanda",
+        "ram_objetivo_mb": "250-330"
+      },
+      {
+        "id": "local_host",
+        "tecnologia": "Electron utility process (Node)",
+        "responsabilidad": "LocalProvider: git, rg, tareas, sesiones de IA en modo personal",
+        "ram_objetivo_mb": 50
+      },
+      {
+        "id": "ided",
+        "tecnologia": "Servicio Node dentro de WSL",
+        "responsabilidad": "WslProvider: igual que local_host pero en Linux, un solo proceso para todo",
+        "ram_objetivo_mb": "60-80"
+      },
+      {
+        "id": "sesion_ia",
+        "tecnologia": "Proceso 'claude' (uno por sesion activa)",
+        "responsabilidad": "motor de IA",
+        "ram_objetivo_mb": "200-300 por sesion (fuera del presupuesto del IDE)"
+      }
     ],
     "comunicacion": {
       "renderer_main": "IPC de Electron con lista blanca de canales tipados (contextBridge, sin nodeIntegration)",
@@ -192,41 +361,151 @@
       "La IA nunca lee .env ni claves salvo permiso explicito de esa sesion."
     ],
     "tecnologias": [
-      { "pieza": "Shell de escritorio", "eleccion": "Electron (version estable actual)", "motivo": "Monaco y su ecosistema, rendimiento conocido, cabe en 450 MB", "alternativa": "Tauri (menos RAM, mas trabajo y WebView2)", "decided_by": "claude_proposal" },
-      { "pieza": "Lenguaje", "eleccion": "TypeScript estricto en todo", "motivo": "tipos compartidos entre app y ided", "decided_by": "claude_proposal" },
-      { "pieza": "UI", "eleccion": "Preact + @preact/signals + CSS variables (sin libreria de componentes pesada)", "motivo": "minima RAM y bundle; 3 KB de framework", "alternativa": "React (mas comun, mas memoria), Svelte", "decided_by": "claude_proposal" },
-      { "pieza": "Editor", "eleccion": "Monaco Editor con workers solo para los lenguajes abiertos", "motivo": "colores, indentacion, minimapa, multi-cursor, diff editor", "decided_by": "claude_proposal" },
-      { "pieza": "Colores de sintaxis", "eleccion": "Monarch de Monaco al inicio; TextMate (shiki/vscode-textmate) como mejora si PHP o Blade se ven pobres", "decided_by": "claude_proposal" },
-      { "pieza": "Bundler", "eleccion": "Vite + electron-vite; esbuild para ided", "decided_by": "claude_proposal" },
-      { "pieza": "Busqueda", "eleccion": "ripgrep (rg --json, rg --files)", "decided_by": "claude_proposal" },
-      { "pieza": "Git", "eleccion": "CLI de git con salida porcelain v2 y -z; nada de libgit2 nativo", "motivo": "sin modulos nativos, igual comportamiento que la terminal", "decided_by": "claude_proposal" },
-      { "pieza": "Vigilancia de archivos", "eleccion": "@parcel/watcher (local) y chokidar o inotify directo (WSL)", "decided_by": "claude_proposal" },
-      { "pieza": "Terminal integrada (P2)", "eleccion": "xterm.js + node-pty; en WSL, pty via 'script' o python3 -c pty", "motivo": "evitar compilar modulos nativos en v1", "decided_by": "claude_proposal" },
-      { "pieza": "IA", "eleccion": "CLI 'claude' ya instalado en el equipo, en modo stream-json, con la sesion del usuario ya iniciada; sin API key", "motivo": "subagentes, permisos, reanudar y herramientas ya resueltos", "riesgo": "el formato de eventos puede cambiar entre versiones del CLI", "decided_by": "claude_proposal" },
-      { "pieza": "Persistencia", "eleccion": "Archivos JSON/JSONL con escritura atomica; node:sqlite solo si hiciera falta", "motivo": "sin modulos nativos", "decided_by": "claude_proposal" },
-      { "pieza": "Empaquetado", "eleccion": "electron-builder, instalador NSIS por usuario (sin admin) + version portable", "decided_by": "claude_proposal" },
-      { "pieza": "Pruebas", "eleccion": "Vitest (unitarias), Playwright para Electron (e2e), repos de git de prueba generados por script", "decided_by": "claude_proposal" }
+      {
+        "pieza": "Shell de escritorio",
+        "eleccion": "Electron (version estable actual)",
+        "motivo": "Monaco y su ecosistema, rendimiento conocido, cabe en 450 MB",
+        "alternativa": "Tauri (menos RAM, mas trabajo y WebView2)",
+        "decided_by": "claude_proposal"
+      },
+      {
+        "pieza": "Lenguaje",
+        "eleccion": "TypeScript estricto en todo",
+        "motivo": "tipos compartidos entre app y ided",
+        "decided_by": "claude_proposal"
+      },
+      {
+        "pieza": "UI",
+        "eleccion": "Preact + @preact/signals + CSS variables (sin libreria de componentes pesada)",
+        "motivo": "minima RAM y bundle; 3 KB de framework",
+        "alternativa": "React (mas comun, mas memoria), Svelte",
+        "decided_by": "claude_proposal"
+      },
+      {
+        "pieza": "Editor",
+        "eleccion": "Monaco Editor con workers solo para los lenguajes abiertos",
+        "motivo": "colores, indentacion, minimapa, multi-cursor, diff editor",
+        "decided_by": "claude_proposal"
+      },
+      {
+        "pieza": "Colores de sintaxis",
+        "eleccion": "Monarch de Monaco al inicio; TextMate (shiki/vscode-textmate) como mejora si PHP o Blade se ven pobres",
+        "decided_by": "claude_proposal"
+      },
+      {
+        "pieza": "Bundler",
+        "eleccion": "Vite + electron-vite; esbuild para ided",
+        "decided_by": "claude_proposal"
+      },
+      {
+        "pieza": "Busqueda",
+        "eleccion": "ripgrep (rg --json, rg --files)",
+        "decided_by": "claude_proposal"
+      },
+      {
+        "pieza": "Git",
+        "eleccion": "CLI de git con salida porcelain v2 y -z; nada de libgit2 nativo",
+        "motivo": "sin modulos nativos, igual comportamiento que la terminal",
+        "decided_by": "claude_proposal"
+      },
+      {
+        "pieza": "Vigilancia de archivos",
+        "eleccion": "@parcel/watcher (local) y chokidar o inotify directo (WSL)",
+        "decided_by": "claude_proposal"
+      },
+      {
+        "pieza": "Terminal integrada (P2)",
+        "eleccion": "xterm.js + node-pty; en WSL, pty via 'script' o python3 -c pty",
+        "motivo": "evitar compilar modulos nativos en v1",
+        "decided_by": "claude_proposal"
+      },
+      {
+        "pieza": "IA",
+        "eleccion": "CLI 'claude' ya instalado en el equipo, en modo stream-json, con la sesion del usuario ya iniciada; sin API key",
+        "motivo": "subagentes, permisos, reanudar y herramientas ya resueltos",
+        "riesgo": "el formato de eventos puede cambiar entre versiones del CLI",
+        "decided_by": "claude_proposal"
+      },
+      {
+        "pieza": "Persistencia",
+        "eleccion": "Archivos JSON/JSONL con escritura atomica; node:sqlite solo si hiciera falta",
+        "motivo": "sin modulos nativos",
+        "decided_by": "claude_proposal"
+      },
+      {
+        "pieza": "Empaquetado",
+        "eleccion": "electron-builder, instalador NSIS por usuario (sin admin) + version portable",
+        "decided_by": "claude_proposal"
+      },
+      {
+        "pieza": "Pruebas",
+        "eleccion": "Vitest (unitarias), Playwright para Electron (e2e), repos de git de prueba generados por script",
+        "decided_by": "claude_proposal"
+      }
     ]
   },
-
   "interfaz": {
     "nota": "Diseno elegido por el usuario: pestanas de sesion con reparto ajustable IA | Mixto | Codigo. Maquetas en .superpowers/brainstorm/.../content/.",
     "layout": {
-      "barra_superior": ["pestanas de sesion (proyecto + titulo + estado + cambios +N -M)", "boton nueva sesion", "selector de perfil", "buscar en todo (Doble Shift)", "indicadores de RAM (IDE, WSL, sesiones)"],
+      "barra_superior": [
+        "pestanas de sesion (proyecto + titulo + estado + cambios +N -M)",
+        "boton nueva sesion",
+        "selector de perfil",
+        "buscar en todo (Doble Shift)",
+        "indicadores de RAM (IDE, WSL, sesiones)"
+      ],
       "cuerpo": "Dos caras por sesion con divisor arrastrable: IA a un lado y Codigo (arbol + editor con tabs) al otro; el reparto se recuerda por sesion.",
-      "modos_de_reparto": ["IA", "Mixto", "Codigo"],
+      "modos_de_reparto": [
+        "IA",
+        "Mixto",
+        "Codigo"
+      ],
       "cajon_inferior": "Franja plegable con pestanas Git, Docker, Run, Salida, Buscar; se abre con clic o atajo y no quita altura cuando esta cerrada.",
-      "barra_de_estado": ["rama y estado git", "linea:columna", "indentacion (Tabs/Espacios N) clicable", "codificacion", "fin de linea", "lenguaje", "RAM", "estado del servicio"],
+      "barra_de_estado": [
+        "rama y estado git",
+        "linea:columna",
+        "indentacion (Tabs/Espacios N) clicable",
+        "codificacion",
+        "fin de linea",
+        "lenguaje",
+        "RAM",
+        "estado del servicio"
+      ],
       "centro_de_mando": "Vista de tarjetas con todas las sesiones de todos los proyectos y su estado (trabajando, necesita respuesta, terminada, error).",
       "paleta_de_comandos": "Todas las acciones y ajustes buscables; muestra el atajo de cada una."
     },
     "estados_de_sesion": [
-      { "id": "working", "color": "verde", "texto": "Trabajando" },
-      { "id": "needs_input", "color": "amarillo", "texto": "Espera tu respuesta o permiso", "notificar": true },
-      { "id": "idle", "color": "gris", "texto": "En reposo" },
-      { "id": "unread", "color": "azul", "texto": "Terminada sin leer" },
-      { "id": "failed", "color": "rojo", "texto": "Error" },
-      { "id": "sleeping", "color": "gris apagado", "texto": "Dormida (sin proceso, se reanuda al abrir)" }
+      {
+        "id": "working",
+        "color": "verde",
+        "texto": "Trabajando"
+      },
+      {
+        "id": "needs_input",
+        "color": "amarillo",
+        "texto": "Espera tu respuesta o permiso",
+        "notificar": true
+      },
+      {
+        "id": "idle",
+        "color": "gris",
+        "texto": "En reposo"
+      },
+      {
+        "id": "unread",
+        "color": "azul",
+        "texto": "Terminada sin leer"
+      },
+      {
+        "id": "failed",
+        "color": "rojo",
+        "texto": "Error"
+      },
+      {
+        "id": "sleeping",
+        "color": "gris apagado",
+        "texto": "Dormida (sin proceso, se reanuda al abrir)"
+      }
     ],
     "responsive": [
       "Por debajo de 1100 px de ancho la IA pasa a modo compacto (sin avatares, tarjetas de herramientas plegadas).",
@@ -234,11 +513,27 @@
       "Divisores con tamano minimo para que nada quede inutilizable."
     ],
     "temas": [
-      { "id": "oscuro-darcula", "descripcion": "Oscuro estilo PhpStorm Darcula", "por_defecto": true },
-      { "id": "oscuro-profundo", "descripcion": "Oscuro frio como las maquetas" },
-      { "id": "claro", "descripcion": "Claro de alto contraste" },
-      { "id": "alto-contraste", "descripcion": "Accesibilidad" },
-      { "id": "seguir-sistema", "descripcion": "Cambia con Windows" }
+      {
+        "id": "oscuro-darcula",
+        "descripcion": "Oscuro estilo PhpStorm Darcula",
+        "por_defecto": true
+      },
+      {
+        "id": "oscuro-profundo",
+        "descripcion": "Oscuro frio como las maquetas"
+      },
+      {
+        "id": "claro",
+        "descripcion": "Claro de alto contraste"
+      },
+      {
+        "id": "alto-contraste",
+        "descripcion": "Accesibilidad"
+      },
+      {
+        "id": "seguir-sistema",
+        "descripcion": "Cambia con Windows"
+      }
     ],
     "principios_de_ux": [
       "Todo se puede hacer con teclado; todo lo importante tambien con un clic.",
@@ -248,210 +543,1252 @@
       "Valores por defecto sensatos; los ajustes avanzados estan agrupados y buscables.",
       "Animaciones cortas y desactivables (respeta 'reducir movimiento' de Windows)."
     ],
-    "accesibilidad": ["contraste WCAG AA en todos los temas", "tamanos de fuente escalables", "modo de accesibilidad de Monaco compatible con lectores de pantalla", "foco visible", "navegacion completa por teclado"],
-    "idiomas_de_interfaz": ["es (por defecto)", "en"]
-  },
-
-  "funcionalidades": {
-    "proyectos_y_sesiones": [
-      { "id": "PRJ-01", "nombre": "Registro de proyectos", "desc": "Lista de carpetas de trabajo con nombre, ruta, modo (wsl/local), color e icono. Añadir carpeta suelta, arrastrar carpeta o escanear una raiz (p. ej. ~/gv).", "priority": "P0", "phase": 1, "mode_support": "both" },
-      { "id": "PRJ-02", "nombre": "Descubrimiento de repos y worktrees", "desc": "Detecta .git y 'git worktree list'; agrupa los remax-* como worktrees de un mismo repositorio, mostrando la rama de cada uno.", "priority": "P0", "phase": 2, "mode_support": "both" },
-      { "id": "PRJ-03", "nombre": "Proyectos recientes y fijados", "desc": "Orden por uso reciente; fijar favoritos.", "priority": "P1", "phase": 1, "mode_support": "both" },
-      { "id": "PRJ-04", "nombre": "Ajustes por proyecto", "desc": ".ide/settings.json por carpeta (indentacion, excluidos de busqueda, tareas, shell, node).", "priority": "P1", "phase": 5, "mode_support": "both" },
-      { "id": "PRJ-05", "nombre": "Una sesion = una carpeta", "desc": "Cada pestana de sesion trabaja en su propia carpeta o worktree; su arbol, git y editor son suyos.", "priority": "P0", "phase": 4, "mode_support": "both" },
-      { "id": "PRJ-06", "nombre": "Restaurar espacio de trabajo", "desc": "Al reabrir, vuelven pestanas, archivos abiertos, posicion del cursor, reparto y cajon.", "priority": "P0", "phase": 1, "mode_support": "both" },
-      { "id": "PRJ-07", "nombre": "Avisar si el proyecto esta en /mnt/c", "desc": "Advertencia de rendimiento y atajo para moverlo a ext4.", "priority": "P1", "phase": 5, "mode_support": "wsl" }
+    "accesibilidad": [
+      "contraste WCAG AA en todos los temas",
+      "tamanos de fuente escalables",
+      "modo de accesibilidad de Monaco compatible con lectores de pantalla",
+      "foco visible",
+      "navegacion completa por teclado"
     ],
-    "editor": [
-      { "id": "EDT-01", "nombre": "Editor Monaco con pestanas", "desc": "Pestanas reordenables, pestana de vista previa (cursiva) que se reemplaza, fijar pestana, cerrar otras, marcador de modificado, cierre con confirmacion.", "priority": "P0", "phase": 1, "mode_support": "both" },
-      { "id": "EDT-02", "nombre": "Colores de sintaxis", "desc": "PHP, Blade (basico), JS, TS, JSX/TSX, HTML, CSS, SCSS, LESS, JSON, YAML, XML, SQL, Markdown, Dockerfile, shell, INI, .env, gitignore, Twig.", "priority": "P0", "phase": 1, "mode_support": "both" },
-      { "id": "EDT-03", "nombre": "Indentacion exacta", "desc": "Detecta tabs o espacios y el ancho por archivo, respeta .editorconfig, permite cambiarlo desde la barra de estado y convertir indentacion (tabs<->espacios, N), muestra guias de indentacion y espacios en blanco, nunca reformatea sin que se pida.", "priority": "P0", "phase": 1, "mode_support": "both", "criterio": "Abrir y guardar un archivo sin tocarlo no cambia ni un byte (indentacion, fin de linea, BOM, newline final)." },
-      { "id": "EDT-04", "nombre": "Fin de linea, codificacion y BOM", "desc": "Detecta y conserva LF/CRLF, UTF-8, UTF-8 con BOM e ISO-8859-1/Windows-1252 (PHP antiguo); permite cambiar y recargar con otra codificacion.", "priority": "P0", "phase": 1, "mode_support": "both" },
-      { "id": "EDT-05", "nombre": "Multi-cursor y seleccion", "desc": "Alt+clic, Alt+J siguiente aparicion, Ctrl+W ampliar seleccion, columna.", "priority": "P0", "phase": 1, "mode_support": "both" },
-      { "id": "EDT-06", "nombre": "Buscar y reemplazar en archivo", "desc": "Regex, mayusculas, palabra completa, reemplazar uno/todo, historial.", "priority": "P0", "phase": 1, "mode_support": "both" },
-      { "id": "EDT-07", "nombre": "Plegado, minimapa, migas de pan, sticky scroll", "desc": "Con opcion de apagarlos individualmente.", "priority": "P1", "phase": 1, "mode_support": "both" },
-      { "id": "EDT-08", "nombre": "Dividir editor", "desc": "Division vertical y horizontal, mismo archivo en dos vistas.", "priority": "P1", "phase": 1, "mode_support": "both" },
-      { "id": "EDT-09", "nombre": "Autoguardado y recuperacion", "desc": "Autoguardado configurable (off, al perder foco, cada N s); copia de recuperacion si la app se cierra mal.", "priority": "P0", "phase": 1, "mode_support": "both" },
-      { "id": "EDT-10", "nombre": "Archivos grandes", "desc": "Por encima de un umbral (por defecto 5 MB) se abre en modo ligero: sin minimapa, sin plegado ni colores pesados; por encima de 50 MB solo lectura por trozos.", "priority": "P0", "phase": 1, "mode_support": "both" },
-      { "id": "EDT-11", "nombre": "Vistas previas", "desc": "Imagenes, SVG, PDF (visor ligero), Markdown renderizado, binarios en hexadecimal basico.", "priority": "P1", "phase": 5, "mode_support": "both" },
-      { "id": "EDT-12", "nombre": "Historial local", "desc": "Guarda versiones de cada archivo al guardarlo (como el historial local de PhpStorm) con comparacion y restauracion; limite de espacio configurable.", "priority": "P1", "phase": 5, "mode_support": "both" },
-      { "id": "EDT-13", "nombre": "Culpa en linea y marcadores git", "desc": "Marcas de lineas añadidas/modificadas/borradas en el margen y autor en linea (git blame) opcional.", "priority": "P1", "phase": 2, "mode_support": "both" },
-      { "id": "EDT-14", "nombre": "Marcadores de conflicto", "desc": "Resalta <<<<<<< ======= >>>>>>> y ofrece acciones en linea.", "priority": "P0", "phase": 2, "mode_support": "both" },
-      { "id": "EDT-15", "nombre": "Formateo", "desc": "Formatear seleccion o archivo con Prettier (JS/TS/CSS/JSON/MD/YAML) si existe en el proyecto; PHP con php-cs-fixer o phpcbf si estan; nunca al guardar por defecto.", "priority": "P1", "phase": 5, "mode_support": "both" },
-      { "id": "EDT-16", "nombre": "Autocompletado y ayudas basicas", "desc": "Palabras del documento, snippets, cierre de etiquetas HTML, Emmet, completado de TS/JS nativo de Monaco; sin indexacion global.", "priority": "P1", "phase": 1, "mode_support": "both" },
-      { "id": "EDT-17", "nombre": "Servidor de lenguaje PHP opcional", "desc": "Conectar Intelephense u otro LSP por stdio dentro del proveedor; se activa por proyecto y avisa del consumo de RAM.", "priority": "P2", "phase": 6, "mode_support": "both" },
-      { "id": "EDT-18", "nombre": "Comparar con portapapeles o con otro archivo", "desc": "Diff rapido sin git.", "priority": "P2", "phase": 6, "mode_support": "both" },
-      { "id": "EDT-19", "nombre": "Archivos temporales (scratch)", "desc": "Notas y fragmentos fuera del proyecto, persistentes.", "priority": "P2", "phase": 6, "mode_support": "both" }
-    ],
-    "arbol_de_archivos": [
-      { "id": "TRE-01", "nombre": "Arbol virtualizado", "desc": "Solo dibuja lo visible; carga carpetas bajo demanda; soporta 100.000 entradas sin lag.", "priority": "P0", "phase": 1, "mode_support": "both" },
-      { "id": "TRE-02", "nombre": "Iconos y decoraciones git", "desc": "Iconos por tipo; colores y letras M/A/D/U/?, atenuado para ignorados por .gitignore.", "priority": "P0", "phase": 2, "mode_support": "both" },
-      { "id": "TRE-03", "nombre": "Operaciones", "desc": "Nuevo archivo/carpeta, renombrar (F2), mover y copiar con arrastrar, borrar a la papelera (no permanente), duplicar.", "priority": "P0", "phase": 1, "mode_support": "both" },
-      { "id": "TRE-04", "nombre": "Filtrar y localizar", "desc": "Escribir para filtrar, 'localizar archivo abierto en el arbol', colapsar todo.", "priority": "P1", "phase": 1, "mode_support": "both" },
-      { "id": "TRE-05", "nombre": "Excluidos inteligentes", "desc": "node_modules, vendor, .git, storage/cache y similares se ocultan o se marcan como 'no indexables' configurables.", "priority": "P0", "phase": 1, "mode_support": "both" },
-      { "id": "TRE-06", "nombre": "Menu contextual", "desc": "Copiar ruta (relativa, absoluta, de WSL, de Windows), abrir en Explorador, abrir en nueva sesion, enviar a la IA como contexto, comparar.", "priority": "P1", "phase": 1, "mode_support": "both" }
-    ],
-    "busqueda": [
-      { "id": "SRC-01", "nombre": "Ir a archivo por nombre", "desc": "Busqueda difusa instantanea sobre el indice de nombres (rg --files); admite 'ruta/parte', ':linea' y prioriza archivos abiertos y recientes.", "priority": "P0", "phase": 1, "mode_support": "both", "shortcut": "Ctrl+Shift+N" },
-      { "id": "SRC-02", "nombre": "Buscar texto en todos los documentos", "desc": "Con ripgrep; resultados en streaming agrupados por archivo con lineas de contexto; regex, mayusculas, palabra completa; incluir y excluir globs; alcance: carpeta actual, proyecto, todos los proyectos, archivos abiertos, archivos modificados en git; cancelable; limite de resultados configurable; historial.", "priority": "P0", "phase": 1, "mode_support": "both", "shortcut": "Ctrl+Shift+F" },
-      { "id": "SRC-03", "nombre": "Reemplazar en archivos", "desc": "Vista previa por coincidencia con casillas, deshacer del lote, respeta fin de linea y codificacion.", "priority": "P0", "phase": 1, "mode_support": "both", "shortcut": "Ctrl+Shift+R" },
-      { "id": "SRC-04", "nombre": "Buscar en todas partes", "desc": "Doble Shift abre un cuadro unico: archivos, texto, acciones, sesiones, ramas, contenedores y ajustes.", "priority": "P1", "phase": 5, "mode_support": "both", "shortcut": "Shift Shift" },
-      { "id": "SRC-05", "nombre": "Archivos recientes", "desc": "Lista de ultimos archivos con vista previa.", "priority": "P0", "phase": 1, "mode_support": "both", "shortcut": "Ctrl+E" },
-      { "id": "SRC-06", "nombre": "Buscar simbolos (ligero)", "desc": "Funciones y clases por expresiones regulares o universal-ctags si esta disponible; sin indice permanente en memoria.", "priority": "P2", "phase": 6, "mode_support": "both", "shortcut": "Ctrl+Alt+Shift+N" },
-      { "id": "SRC-07", "nombre": "Buscar en la salida y en los logs", "desc": "Misma interfaz de busqueda aplicada a la salida de tareas y de contenedores.", "priority": "P1", "phase": 3, "mode_support": "both" }
-    ],
-    "git": [
-      { "id": "GIT-01", "nombre": "Estado y cambios", "desc": "Lista de cambios en etapas / sin etapas / sin seguimiento; stage y unstage por archivo, por bloque (hunk) y por linea; descartar con confirmacion.", "priority": "P0", "phase": 2, "mode_support": "both" },
-      { "id": "GIT-02", "nombre": "Commit", "desc": "Mensaje con plantilla y contador, amend, sign-off, comprobacion de hooks (pre-commit y pre-push, p. ej. tests antes de push) con salida visible, commit y push.", "priority": "P0", "phase": 2, "mode_support": "both", "shortcut": "Ctrl+Alt+C (propuesta)" },
-      { "id": "GIT-03", "nombre": "Diff visual", "desc": "Lado a lado y en linea, diferencias por palabra, colapsar zonas sin cambios, navegar entre cambios, copiar hacia un lado.", "priority": "P0", "phase": 2, "mode_support": "both" },
-      { "id": "GIT-04", "nombre": "Ramas", "desc": "Crear, cambiar, renombrar, borrar (con proteccion de rama no fusionada), seguir remota, comparar ramas, indicador ahead/behind.", "priority": "P0", "phase": 2, "mode_support": "both" },
-      { "id": "GIT-05", "nombre": "Remotos", "desc": "Fetch, pull (merge o rebase), push, push con --force-with-lease tras confirmar; progreso visible; autenticacion con el gestor de credenciales existente.", "priority": "P0", "phase": 2, "mode_support": "both" },
-      { "id": "GIT-06", "nombre": "Merge visual", "desc": "Merge de una rama sobre la actual; si hay conflictos, abre el editor de merge.", "priority": "P0", "phase": 2, "mode_support": "both" },
-      { "id": "GIT-07", "nombre": "Editor de merge de 3 paneles", "desc": "Izquierda (mia/ours), derecha (suya/theirs), centro (resultado editable), base opcional; navegar entre conflictos, aceptar mia/suya/ambas por bloque, aceptar todo de un lado, deshacer, marcar como resuelto y continuar el merge.", "priority": "P0", "phase": 2, "mode_support": "both" },
-      { "id": "GIT-08", "nombre": "Vista previa de merge", "desc": "Antes de fusionar, indica si habra conflictos y en que archivos usando git merge-tree o un merge --no-commit en un worktree temporal; nada se modifica.", "priority": "P1", "phase": 2, "mode_support": "both" },
-      { "id": "GIT-09", "nombre": "Resolucion de conflictos con IA", "desc": "Boton para que una sesion de IA proponga la resolucion de un conflicto o de todos; el resultado se muestra en el panel central para revisar antes de aceptar.", "priority": "P1", "phase": 4, "mode_support": "both" },
-      { "id": "GIT-10", "nombre": "Historial (log) y grafico", "desc": "Grafico de ramas virtualizado, filtros por rama, autor, fecha, texto y ruta, detalle de commit con archivos y diff.", "priority": "P0", "phase": 2, "mode_support": "both" },
-      { "id": "GIT-11", "nombre": "Historial de archivo y culpa", "desc": "Versiones de un archivo, quien cambio cada linea.", "priority": "P1", "phase": 2, "mode_support": "both" },
-      { "id": "GIT-12", "nombre": "Worktrees", "desc": "Listar, crear (nueva rama o existente), eliminar y abrir un worktree como nueva sesion.", "priority": "P0", "phase": 2, "mode_support": "both" },
-      { "id": "GIT-13", "nombre": "Stash", "desc": "Guardar con nombre, aplicar, sacar, ver contenido, borrar.", "priority": "P1", "phase": 2, "mode_support": "both" },
-      { "id": "GIT-14", "nombre": "Cherry-pick y revert", "desc": "Desde el historial con vista previa y manejo de conflictos.", "priority": "P1", "phase": 2, "mode_support": "both" },
-      { "id": "GIT-15", "nombre": "Reset y deshacer", "desc": "Reset soft/mixed/hard con aviso de lo que se perdera; visor de reflog con 'volver aqui'.", "priority": "P1", "phase": 2, "mode_support": "both" },
-      { "id": "GIT-16", "nombre": "Rebase interactivo", "desc": "Editor visual de pick/squash/reword/drop con arrastrar y soltar.", "priority": "P2", "phase": 6, "mode_support": "both" },
-      { "id": "GIT-17", "nombre": "Etiquetas", "desc": "Crear, listar, subir y borrar tags.", "priority": "P2", "phase": 6, "mode_support": "both" },
-      { "id": "GIT-18", "nombre": "Mensaje de commit con IA", "desc": "Genera el mensaje a partir del diff en etapas; editable antes de confirmar.", "priority": "P1", "phase": 4, "mode_support": "both" },
-      { "id": "GIT-19", "nombre": "Submodulos", "desc": "Mostrar estado y actualizar.", "priority": "P2", "phase": 6, "mode_support": "both" },
-      { "id": "GIT-20", "nombre": "Pull requests y CI", "desc": "Con la CLI 'gh': listar y crear PR, ver estado de checks.", "priority": "P2", "phase": 6, "mode_support": "both" },
-      { "id": "GIT-21", "nombre": "Rendimiento", "desc": "Un solo comando 'git status --porcelain=v2 -z --branch' con debounce; sin escaneos repetidos; cancelable; no bloquea la UI en repos de 1,5 GB.", "priority": "P0", "phase": 2, "mode_support": "both" }
-    ],
-    "ejecucion": [
-      { "id": "RUN-01", "nombre": "Descubrimiento de tareas", "desc": "Lee package.json (scripts), gulpfile.js (gulp --tasks-simple), webpack.config.*, composer.json (scripts), Makefile y docker-compose.* y las muestra como botones.", "priority": "P0", "phase": 3, "mode_support": "both" },
-      { "id": "RUN-02", "nombre": "Boton Gulp", "desc": "Ejecuta 'gulp' (tarea por defecto) o la tarea elegida en un desplegable; modo watch como proceso de fondo.", "priority": "P0", "phase": 3, "mode_support": "both" },
-      { "id": "RUN-03", "nombre": "Boton npx webpack", "desc": "Ejecuta 'npx webpack' con variantes: desarrollo, produccion (--mode production) y --watch; usa el webpack local del proyecto si existe.", "priority": "P0", "phase": 3, "mode_support": "both" },
-      { "id": "RUN-04", "nombre": "Configuraciones de ejecucion", "desc": "Guardadas en .ide/run.json: comando, carpeta, variables de entorno, node a usar, shell, ejecutar antes/despues, ejecutar en WSL o en Windows.", "priority": "P1", "phase": 3, "mode_support": "both" },
-      { "id": "RUN-05", "nombre": "Panel de salida", "desc": "Colores ANSI, enlaces archivo:linea clicables, busqueda, limpiar, parar y reiniciar, varias ejecuciones a la vez en pestañas, limite de memoria de buffer (por defecto 20.000 lineas).", "priority": "P0", "phase": 3, "mode_support": "both" },
-      { "id": "RUN-06", "nombre": "Problem matchers", "desc": "Convierte errores de webpack, eslint, sass y php en marcadores del editor y en una lista de problemas.", "priority": "P1", "phase": 3, "mode_support": "both" },
-      { "id": "RUN-07", "nombre": "Runtime de Node", "desc": "Elige version: la de nvm (WSL), Volta/nvm-windows/sistema (local) o la indicada en .nvmrc / package.json engines.", "priority": "P0", "phase": 3, "mode_support": "both" },
-      { "id": "RUN-08", "nombre": "Notificaciones", "desc": "Aviso al terminar una tarea larga, con resultado y duracion.", "priority": "P1", "phase": 3, "mode_support": "both" },
-      { "id": "RUN-09", "nombre": "Proteccion de recursos", "desc": "Antes de lanzar tareas pesadas avisa si quedan menos de N MB libres de RAM en WSL o Windows.", "priority": "P1", "phase": 3, "mode_support": "both" },
-      { "id": "RUN-10", "nombre": "Ejecutar tests", "desc": "Detecta PHPUnit, Jest/Vitest y scripts tipo alltests.sh; lista de resultados clicable, repetir fallidos.", "priority": "P2", "phase": 6, "mode_support": "both" },
-      { "id": "RUN-11", "nombre": "Terminal integrada", "desc": "xterm.js con pty; para quien la quiera, no obligatoria.", "priority": "P2", "phase": 6, "mode_support": "both" }
-    ],
-    "docker": [
-      { "id": "DCK-01", "nombre": "Lista de contenedores por proyecto", "desc": "Agrupa por etiqueta de compose y asocia cada grupo al proyecto; estado, puertos y salud.", "priority": "P0", "phase": 3, "mode_support": "both", "nota_local": "Solo si Docker Desktop esta presente; si no, la pestana se oculta." },
-      { "id": "DCK-02", "nombre": "Iniciar, parar y reiniciar", "desc": "Por contenedor, por proyecto y compose up/down; confirmacion en tareas que afecten a la infraestructura compartida (traefik, base de datos).", "priority": "P0", "phase": 3, "mode_support": "both" },
-      { "id": "DCK-03", "nombre": "Registros (logs)", "desc": "Streaming con seguimiento, busqueda, marcas de tiempo, filtro por nivel, descarga.", "priority": "P0", "phase": 3, "mode_support": "both" },
-      { "id": "DCK-04", "nombre": "Memoria y CPU en vivo", "desc": "Grafico pequeno por contenedor y total frente al limite de WSL; alerta si un contenedor supera el 85 % de su limite o si hay riesgo de OOM; detecta codigo de salida 137.", "priority": "P0", "phase": 3, "mode_support": "wsl" },
-      { "id": "DCK-05", "nombre": "Asistente de limpieza", "desc": "Muestra imagenes sin usar, cache de build, volumenes sin contenedor (con su tamano y una vista de su contenido) y lo que se recuperaria de verdad, antes de borrar. Nunca borra volumenes sin confirmacion doble.", "priority": "P1", "phase": 3, "mode_support": "both" },
-      { "id": "DCK-06", "nombre": "Ejecutar comando dentro", "desc": "Abrir un shell o ejecutar un comando en el contenedor.", "priority": "P1", "phase": 3, "mode_support": "both" },
-      { "id": "DCK-07", "nombre": "Limites de memoria", "desc": "Ver y sugerir mem_limit; sugerencias de ajuste de MySQL (innodb_buffer_pool_size) para desarrollo.", "priority": "P2", "phase": 6, "mode_support": "wsl" },
-      { "id": "DCK-08", "nombre": "Vista de rutas de Traefik", "desc": "Lista de routers y servicios para ver a que contenedor llega cada dominio local.", "priority": "P2", "phase": 6, "mode_support": "wsl" },
-      { "id": "DCK-09", "nombre": "Estado de WSL", "desc": "RAM total y usada, swap, version, distros y boton 'liberar cache' (drop_caches via sysctl solo si se puede sin sudo).", "priority": "P1", "phase": 3, "mode_support": "wsl" }
-    ],
-    "ia": [
-      { "id": "AI-01", "nombre": "Sesiones en pestañas", "desc": "Una pestaña por sesion; crear, reanudar, bifurcar (fork), cerrar y archivar; titulo automatico y editable; carpeta/worktree propios.", "priority": "P0", "phase": 4, "mode_support": "both" },
-      { "id": "AI-02", "nombre": "Chat con streaming", "desc": "Markdown, bloques de codigo con colores y boton copiar/aplicar, imagenes, tablas; autoscroll inteligente; mensajes en cola mientras trabaja.", "priority": "P0", "phase": 4, "mode_support": "both" },
-      { "id": "AI-03", "nombre": "Tarjetas de herramientas", "desc": "Cada lectura, edicion, comando o busqueda de la IA aparece como tarjeta plegable con su resultado; los comandos largos muestran salida en vivo.", "priority": "P0", "phase": 4, "mode_support": "both" },
-      { "id": "AI-04", "nombre": "Subagentes", "desc": "Arbol visible de subagentes con estado, descripcion y resultado; se pueden plegar o abrir.", "priority": "P0", "phase": 4, "mode_support": "both" },
-      { "id": "AI-05", "nombre": "Permisos", "desc": "Peticiones de permiso como tarjetas con aprobar, denegar, aprobar siempre en esta sesion/proyecto; modos: preguntar, aceptar ediciones, plan, automatico; el modo por defecto es preguntar.", "priority": "P0", "phase": 4, "mode_support": "both" },
-      { "id": "AI-06", "nombre": "Panel de cambios de la IA", "desc": "Lista de archivos tocados en la sesion con +N -M, diff por bloque con aceptar/rechazar, abrir en Codigo, deshacer todo (puntos de control).", "priority": "P0", "phase": 4, "mode_support": "both" },
-      { "id": "AI-07", "nombre": "Cara Codigo sincronizada", "desc": "Cuando la IA edita un archivo, el editor lo abre y lo muestra con el cambio resaltado (seguir al agente) o solo marca la pestaña; configurable.", "priority": "P0", "phase": 4, "mode_support": "both" },
-      { "id": "AI-08", "nombre": "Contexto", "desc": "Menciones @archivo y @carpeta con autocompletado, arrastrar archivos, pegar imagenes, adjuntar seleccion del editor (Ctrl+Alt+K), enviar error de la salida o del log como contexto.", "priority": "P0", "phase": 4, "mode_support": "both" },
-      { "id": "AI-09", "nombre": "Comandos, skills y MCP", "desc": "Lista y autocompletado de /comandos y skills existentes; muestra servidores MCP configurados y su estado; lee la configuracion de Claude Code ya existente (CLAUDE.md, settings, plugins).", "priority": "P1", "phase": 4, "mode_support": "both" },
-      { "id": "AI-10", "nombre": "Modelo y esfuerzo", "desc": "Selector de modelo y nivel de esfuerzo por sesion con valores por defecto globales.", "priority": "P0", "phase": 4, "mode_support": "both" },
-      { "id": "AI-11", "nombre": "Uso y coste", "desc": "Medidor de ventana de contexto, tokens y coste estimado por sesion y total del dia.", "priority": "P1", "phase": 4, "mode_support": "both" },
-      { "id": "AI-12", "nombre": "Importar sesiones existentes", "desc": "Lee ~/.claude/projects (JSONL) para listar las ~50 sesiones de ahora, con su carpeta, titulo y fecha, y poder reanudarlas.", "priority": "P0", "phase": 4, "mode_support": "both" },
-      { "id": "AI-13", "nombre": "Limite de sesiones vivas y reposo", "desc": "Maximo de sesiones con proceso activo (por defecto 3); las inactivas se duermen tras N minutos y se reanudan al abrirlas; aviso cuando se supera el presupuesto de RAM.", "priority": "P0", "phase": 4, "mode_support": "both" },
-      { "id": "AI-14", "nombre": "Notificaciones", "desc": "Aviso del sistema y marca en la pestaña cuando una sesion necesita permiso, termina o falla; opcion de no molestar.", "priority": "P0", "phase": 4, "mode_support": "both" },
-      { "id": "AI-15", "nombre": "Detener y reanudar", "desc": "Parar la ejecucion (Esc), reintentar ultimo mensaje, editar mensaje anterior y reiniciar desde ahi.", "priority": "P0", "phase": 4, "mode_support": "both" },
-      { "id": "AI-16", "nombre": "Aislamiento por worktree", "desc": "Opcion de crear automaticamente un worktree para una sesion y devolver los cambios como rama o parche.", "priority": "P1", "phase": 4, "mode_support": "both" },
-      { "id": "AI-17", "nombre": "Plantillas de prompts", "desc": "Biblioteca de mensajes frecuentes con variables (archivo, rama, seleccion).", "priority": "P1", "phase": 5, "mode_support": "both" },
-      { "id": "AI-18", "nombre": "Edicion rapida en linea", "desc": "Seleccionar codigo, pulsar un atajo, describir el cambio y ver el diff en el sitio.", "priority": "P1", "phase": 5, "mode_support": "both" },
-      { "id": "AI-19", "nombre": "Explicar seleccion / error", "desc": "Acciones de contexto para explicar, documentar o arreglar lo seleccionado.", "priority": "P1", "phase": 5, "mode_support": "both" },
-      { "id": "AI-20", "nombre": "Deteccion del Claude instalado", "desc": "Busca el ejecutable de Claude Code del equipo (ver seccion motor_ia), comprueba la version minima y que haya sesion iniciada, permite elegir la ruta a mano y avisa si falta. El IDE no usa ni pide API keys de Anthropic.", "priority": "P1", "phase": 4, "mode_support": "both" },
-      { "id": "AI-21", "nombre": "Envio a varias sesiones", "desc": "Mandar el mismo mensaje a varias sesiones o proyectos a la vez (por ejemplo 'revisa los tests') y comparar respuestas en el centro de mando.", "priority": "P2", "phase": 6, "mode_support": "both" },
-      { "id": "AI-22", "nombre": "Autenticacion", "desc": "Usa la sesion ya iniciada de Claude Code en el equipo; el IDE no extrae, copia ni reenvia tokens y no pide ni guarda claves de API. Si no hay sesion, guia al usuario para iniciarla con el CLI oficial.", "priority": "P0", "phase": 4, "mode_support": "both" }
-    ],
-    "ajustes": [
-      { "id": "SET-01", "nombre": "Ajustes visuales y en JSON", "desc": "Pantalla con categorias y buscador, y editor JSON equivalente; cambios en vivo; restablecer por ajuste.", "priority": "P0", "phase": 1, "mode_support": "both" },
-      { "id": "SET-02", "nombre": "Capas de ajustes", "desc": "Valores por defecto < usuario/perfil < proyecto (.ide/settings.json) < sesion.", "priority": "P1", "phase": 5, "mode_support": "both" },
-      { "id": "SET-03", "nombre": "Exportar e importar", "desc": "Ajustes, atajos y temas en un archivo.", "priority": "P1", "phase": 5, "mode_support": "both" },
-      { "id": "SET-04", "nombre": "Panel de rendimiento", "desc": "RAM del IDE, del servicio, de cada sesion y de cada contenedor; boton para dormir sesiones o parar contenedores.", "priority": "P0", "phase": 5, "mode_support": "both" }
-    ],
-    "atajos": [
-      { "id": "KEY-01", "nombre": "Preajuste PhpStorm", "desc": "Mapa de teclas compatible con PhpStorm por defecto.", "priority": "P0", "phase": 1, "mode_support": "both" },
-      { "id": "KEY-02", "nombre": "Preajuste VS Code", "desc": "Alternativo.", "priority": "P1", "phase": 5, "mode_support": "both" },
-      { "id": "KEY-03", "nombre": "Personalizacion", "desc": "Cambiar cualquier atajo, detectar conflictos, acordes (Ctrl+K Ctrl+C), exportar.", "priority": "P0", "phase": 1, "mode_support": "both" },
-      { "id": "KEY-04", "nombre": "Hoja de atajos", "desc": "Pantalla con todos los atajos buscables (Ctrl+Alt+/).", "priority": "P1", "phase": 5, "mode_support": "both" }
+    "idiomas_de_interfaz": [
+      "es (por defecto)",
+      "en"
     ]
   },
-
+  "funcionalidades": {
+    "proyectos_y_sesiones": [
+      {
+        "id": "PRJ-01",
+        "nombre": "Registro de proyectos",
+        "desc": "Lista de carpetas de trabajo con nombre, ruta, modo (wsl/local), color e icono. Añadir carpeta suelta, arrastrar carpeta o escanear una raiz (p. ej. ~/gv).",
+        "priority": "P0",
+        "phase": 1,
+        "mode_support": "both"
+      },
+      {
+        "id": "PRJ-02",
+        "nombre": "Descubrimiento de repos y worktrees",
+        "desc": "Detecta .git y 'git worktree list'; agrupa los remax-* como worktrees de un mismo repositorio, mostrando la rama de cada uno.",
+        "priority": "P0",
+        "phase": 2,
+        "mode_support": "both"
+      },
+      {
+        "id": "PRJ-03",
+        "nombre": "Proyectos recientes y fijados",
+        "desc": "Orden por uso reciente; fijar favoritos.",
+        "priority": "P1",
+        "phase": 1,
+        "mode_support": "both"
+      },
+      {
+        "id": "PRJ-04",
+        "nombre": "Ajustes por proyecto",
+        "desc": ".ide/settings.json por carpeta (indentacion, excluidos de busqueda, tareas, shell, node).",
+        "priority": "P1",
+        "phase": 5,
+        "mode_support": "both"
+      },
+      {
+        "id": "PRJ-05",
+        "nombre": "Una sesion = una carpeta",
+        "desc": "Cada pestana de sesion trabaja en su propia carpeta o worktree; su arbol, git y editor son suyos.",
+        "priority": "P0",
+        "phase": 4,
+        "mode_support": "both"
+      },
+      {
+        "id": "PRJ-06",
+        "nombre": "Restaurar espacio de trabajo",
+        "desc": "Al reabrir, vuelven pestanas, archivos abiertos, posicion del cursor, reparto y cajon.",
+        "priority": "P0",
+        "phase": 1,
+        "mode_support": "both"
+      },
+      {
+        "id": "PRJ-07",
+        "nombre": "Avisar si el proyecto esta en /mnt/c",
+        "desc": "Advertencia de rendimiento y atajo para moverlo a ext4.",
+        "priority": "P1",
+        "phase": 5,
+        "mode_support": "wsl"
+      }
+    ],
+    "editor": [
+      {
+        "id": "EDT-01",
+        "nombre": "Editor Monaco con pestanas",
+        "desc": "Pestanas reordenables, pestana de vista previa (cursiva) que se reemplaza, fijar pestana, cerrar otras, marcador de modificado, cierre con confirmacion.",
+        "priority": "P0",
+        "phase": 1,
+        "mode_support": "both"
+      },
+      {
+        "id": "EDT-02",
+        "nombre": "Colores de sintaxis",
+        "desc": "PHP, Blade (basico), JS, TS, JSX/TSX, HTML, CSS, SCSS, LESS, JSON, YAML, XML, SQL, Markdown, Dockerfile, shell, INI, .env, gitignore, Twig.",
+        "priority": "P0",
+        "phase": 1,
+        "mode_support": "both"
+      },
+      {
+        "id": "EDT-03",
+        "nombre": "Indentacion exacta",
+        "desc": "Detecta tabs o espacios y el ancho por archivo, respeta .editorconfig, permite cambiarlo desde la barra de estado y convertir indentacion (tabs<->espacios, N), muestra guias de indentacion y espacios en blanco, nunca reformatea sin que se pida.",
+        "priority": "P0",
+        "phase": 1,
+        "mode_support": "both",
+        "criterio": "Abrir y guardar un archivo sin tocarlo no cambia ni un byte (indentacion, fin de linea, BOM, newline final)."
+      },
+      {
+        "id": "EDT-04",
+        "nombre": "Fin de linea, codificacion y BOM",
+        "desc": "Detecta y conserva LF/CRLF, UTF-8, UTF-8 con BOM e ISO-8859-1/Windows-1252 (PHP antiguo); permite cambiar y recargar con otra codificacion.",
+        "priority": "P0",
+        "phase": 1,
+        "mode_support": "both"
+      },
+      {
+        "id": "EDT-05",
+        "nombre": "Multi-cursor y seleccion",
+        "desc": "Alt+clic, Alt+J siguiente aparicion, Ctrl+W ampliar seleccion, columna.",
+        "priority": "P0",
+        "phase": 1,
+        "mode_support": "both"
+      },
+      {
+        "id": "EDT-06",
+        "nombre": "Buscar y reemplazar en archivo",
+        "desc": "Regex, mayusculas, palabra completa, reemplazar uno/todo, historial.",
+        "priority": "P0",
+        "phase": 1,
+        "mode_support": "both"
+      },
+      {
+        "id": "EDT-07",
+        "nombre": "Plegado, minimapa, migas de pan, sticky scroll",
+        "desc": "Con opcion de apagarlos individualmente.",
+        "priority": "P1",
+        "phase": 1,
+        "mode_support": "both"
+      },
+      {
+        "id": "EDT-08",
+        "nombre": "Dividir editor",
+        "desc": "Division vertical y horizontal, mismo archivo en dos vistas.",
+        "priority": "P1",
+        "phase": 1,
+        "mode_support": "both"
+      },
+      {
+        "id": "EDT-09",
+        "nombre": "Autoguardado y recuperacion",
+        "desc": "Autoguardado configurable (off, al perder foco, cada N s); copia de recuperacion si la app se cierra mal.",
+        "priority": "P0",
+        "phase": 1,
+        "mode_support": "both"
+      },
+      {
+        "id": "EDT-10",
+        "nombre": "Archivos grandes",
+        "desc": "Por encima de un umbral (por defecto 5 MB) se abre en modo ligero: sin minimapa, sin plegado ni colores pesados; por encima de 50 MB solo lectura por trozos.",
+        "priority": "P0",
+        "phase": 1,
+        "mode_support": "both"
+      },
+      {
+        "id": "EDT-11",
+        "nombre": "Vistas previas",
+        "desc": "Imagenes, SVG, PDF (visor ligero), Markdown renderizado, binarios en hexadecimal basico.",
+        "priority": "P1",
+        "phase": 5,
+        "mode_support": "both"
+      },
+      {
+        "id": "EDT-12",
+        "nombre": "Historial local",
+        "desc": "Guarda versiones de cada archivo al guardarlo (como el historial local de PhpStorm) con comparacion y restauracion; limite de espacio configurable.",
+        "priority": "P1",
+        "phase": 5,
+        "mode_support": "both"
+      },
+      {
+        "id": "EDT-13",
+        "nombre": "Culpa en linea y marcadores git",
+        "desc": "Marcas de lineas añadidas/modificadas/borradas en el margen y autor en linea (git blame) opcional.",
+        "priority": "P1",
+        "phase": 2,
+        "mode_support": "both"
+      },
+      {
+        "id": "EDT-14",
+        "nombre": "Marcadores de conflicto",
+        "desc": "Resalta <<<<<<< ======= >>>>>>> y ofrece acciones en linea.",
+        "priority": "P0",
+        "phase": 2,
+        "mode_support": "both"
+      },
+      {
+        "id": "EDT-15",
+        "nombre": "Formateo",
+        "desc": "Formatear seleccion o archivo con Prettier (JS/TS/CSS/JSON/MD/YAML) si existe en el proyecto; PHP con php-cs-fixer o phpcbf si estan; nunca al guardar por defecto.",
+        "priority": "P1",
+        "phase": 5,
+        "mode_support": "both"
+      },
+      {
+        "id": "EDT-16",
+        "nombre": "Autocompletado y ayudas basicas",
+        "desc": "Palabras del documento, snippets, cierre de etiquetas HTML, Emmet, completado de TS/JS nativo de Monaco; sin indexacion global.",
+        "priority": "P1",
+        "phase": 1,
+        "mode_support": "both"
+      },
+      {
+        "id": "EDT-17",
+        "nombre": "Servidor de lenguaje PHP opcional",
+        "desc": "Conectar Intelephense u otro LSP por stdio dentro del proveedor; se activa por proyecto y avisa del consumo de RAM.",
+        "priority": "P2",
+        "phase": 6,
+        "mode_support": "both"
+      },
+      {
+        "id": "EDT-18",
+        "nombre": "Comparar con portapapeles o con otro archivo",
+        "desc": "Diff rapido sin git.",
+        "priority": "P2",
+        "phase": 6,
+        "mode_support": "both"
+      },
+      {
+        "id": "EDT-19",
+        "nombre": "Archivos temporales (scratch)",
+        "desc": "Notas y fragmentos fuera del proyecto, persistentes.",
+        "priority": "P2",
+        "phase": 6,
+        "mode_support": "both"
+      }
+    ],
+    "arbol_de_archivos": [
+      {
+        "id": "TRE-01",
+        "nombre": "Arbol virtualizado",
+        "desc": "Solo dibuja lo visible; carga carpetas bajo demanda; soporta 100.000 entradas sin lag.",
+        "priority": "P0",
+        "phase": 1,
+        "mode_support": "both"
+      },
+      {
+        "id": "TRE-02",
+        "nombre": "Iconos y decoraciones git",
+        "desc": "Iconos por tipo; colores y letras M/A/D/U/?, atenuado para ignorados por .gitignore.",
+        "priority": "P0",
+        "phase": 2,
+        "mode_support": "both"
+      },
+      {
+        "id": "TRE-03",
+        "nombre": "Operaciones",
+        "desc": "Nuevo archivo/carpeta, renombrar (F2), mover y copiar con arrastrar, borrar a la papelera (no permanente), duplicar.",
+        "priority": "P0",
+        "phase": 1,
+        "mode_support": "both"
+      },
+      {
+        "id": "TRE-04",
+        "nombre": "Filtrar y localizar",
+        "desc": "Escribir para filtrar, 'localizar archivo abierto en el arbol', colapsar todo.",
+        "priority": "P1",
+        "phase": 1,
+        "mode_support": "both"
+      },
+      {
+        "id": "TRE-05",
+        "nombre": "Excluidos inteligentes",
+        "desc": "node_modules, vendor, .git, storage/cache y similares se ocultan o se marcan como 'no indexables' configurables.",
+        "priority": "P0",
+        "phase": 1,
+        "mode_support": "both"
+      },
+      {
+        "id": "TRE-06",
+        "nombre": "Menu contextual",
+        "desc": "Copiar ruta (relativa, absoluta, de WSL, de Windows), abrir en Explorador, abrir en nueva sesion, enviar a la IA como contexto, comparar.",
+        "priority": "P1",
+        "phase": 1,
+        "mode_support": "both"
+      }
+    ],
+    "busqueda": [
+      {
+        "id": "SRC-01",
+        "nombre": "Ir a archivo por nombre",
+        "desc": "Busqueda difusa instantanea sobre el indice de nombres (rg --files); admite 'ruta/parte', ':linea' y prioriza archivos abiertos y recientes.",
+        "priority": "P0",
+        "phase": 1,
+        "mode_support": "both",
+        "shortcut": "Ctrl+Shift+N"
+      },
+      {
+        "id": "SRC-02",
+        "nombre": "Buscar texto en todos los documentos",
+        "desc": "Con ripgrep; resultados en streaming agrupados por archivo con lineas de contexto; regex, mayusculas, palabra completa; incluir y excluir globs; alcance: carpeta actual, proyecto, todos los proyectos, archivos abiertos, archivos modificados en git; cancelable; limite de resultados configurable; historial.",
+        "priority": "P0",
+        "phase": 1,
+        "mode_support": "both",
+        "shortcut": "Ctrl+Shift+F"
+      },
+      {
+        "id": "SRC-03",
+        "nombre": "Reemplazar en archivos",
+        "desc": "Vista previa por coincidencia con casillas, deshacer del lote, respeta fin de linea y codificacion.",
+        "priority": "P0",
+        "phase": 1,
+        "mode_support": "both",
+        "shortcut": "Ctrl+Shift+R"
+      },
+      {
+        "id": "SRC-04",
+        "nombre": "Buscar en todas partes",
+        "desc": "Doble Shift abre un cuadro unico: archivos, texto, acciones, sesiones, ramas, contenedores y ajustes.",
+        "priority": "P1",
+        "phase": 5,
+        "mode_support": "both",
+        "shortcut": "Shift Shift"
+      },
+      {
+        "id": "SRC-05",
+        "nombre": "Archivos recientes",
+        "desc": "Lista de ultimos archivos con vista previa.",
+        "priority": "P0",
+        "phase": 1,
+        "mode_support": "both",
+        "shortcut": "Ctrl+E"
+      },
+      {
+        "id": "SRC-06",
+        "nombre": "Buscar simbolos (ligero)",
+        "desc": "Funciones y clases por expresiones regulares o universal-ctags si esta disponible; sin indice permanente en memoria.",
+        "priority": "P2",
+        "phase": 6,
+        "mode_support": "both",
+        "shortcut": "Ctrl+Alt+Shift+N"
+      },
+      {
+        "id": "SRC-07",
+        "nombre": "Buscar en la salida y en los logs",
+        "desc": "Misma interfaz de busqueda aplicada a la salida de tareas y de contenedores.",
+        "priority": "P1",
+        "phase": 3,
+        "mode_support": "both"
+      }
+    ],
+    "git": [
+      {
+        "id": "GIT-01",
+        "nombre": "Estado y cambios",
+        "desc": "Lista de cambios en etapas / sin etapas / sin seguimiento; stage y unstage por archivo, por bloque (hunk) y por linea; descartar con confirmacion.",
+        "priority": "P0",
+        "phase": 2,
+        "mode_support": "both"
+      },
+      {
+        "id": "GIT-02",
+        "nombre": "Commit",
+        "desc": "Mensaje con plantilla y contador, amend, sign-off, comprobacion de hooks (pre-commit y pre-push, p. ej. tests antes de push) con salida visible, commit y push.",
+        "priority": "P0",
+        "phase": 2,
+        "mode_support": "both",
+        "shortcut": "Ctrl+Alt+C (propuesta)"
+      },
+      {
+        "id": "GIT-03",
+        "nombre": "Diff visual",
+        "desc": "Lado a lado y en linea, diferencias por palabra, colapsar zonas sin cambios, navegar entre cambios, copiar hacia un lado.",
+        "priority": "P0",
+        "phase": 2,
+        "mode_support": "both"
+      },
+      {
+        "id": "GIT-04",
+        "nombre": "Ramas",
+        "desc": "Crear, cambiar, renombrar, borrar (con proteccion de rama no fusionada), seguir remota, comparar ramas, indicador ahead/behind.",
+        "priority": "P0",
+        "phase": 2,
+        "mode_support": "both"
+      },
+      {
+        "id": "GIT-05",
+        "nombre": "Remotos",
+        "desc": "Fetch, pull (merge o rebase), push, push con --force-with-lease tras confirmar; progreso visible; autenticacion con el gestor de credenciales existente.",
+        "priority": "P0",
+        "phase": 2,
+        "mode_support": "both"
+      },
+      {
+        "id": "GIT-06",
+        "nombre": "Merge visual",
+        "desc": "Merge de una rama sobre la actual; si hay conflictos, abre el editor de merge.",
+        "priority": "P0",
+        "phase": 2,
+        "mode_support": "both"
+      },
+      {
+        "id": "GIT-07",
+        "nombre": "Editor de merge de 3 paneles",
+        "desc": "Izquierda (mia/ours), derecha (suya/theirs), centro (resultado editable), base opcional; navegar entre conflictos, aceptar mia/suya/ambas por bloque, aceptar todo de un lado, deshacer, marcar como resuelto y continuar el merge.",
+        "priority": "P0",
+        "phase": 2,
+        "mode_support": "both"
+      },
+      {
+        "id": "GIT-08",
+        "nombre": "Vista previa de merge",
+        "desc": "Antes de fusionar, indica si habra conflictos y en que archivos usando git merge-tree o un merge --no-commit en un worktree temporal; nada se modifica.",
+        "priority": "P1",
+        "phase": 2,
+        "mode_support": "both"
+      },
+      {
+        "id": "GIT-09",
+        "nombre": "Resolucion de conflictos con IA",
+        "desc": "Boton para que una sesion de IA proponga la resolucion de un conflicto o de todos; el resultado se muestra en el panel central para revisar antes de aceptar.",
+        "priority": "P1",
+        "phase": 4,
+        "mode_support": "both"
+      },
+      {
+        "id": "GIT-10",
+        "nombre": "Historial (log) y grafico",
+        "desc": "Grafico de ramas virtualizado, filtros por rama, autor, fecha, texto y ruta, detalle de commit con archivos y diff.",
+        "priority": "P0",
+        "phase": 2,
+        "mode_support": "both"
+      },
+      {
+        "id": "GIT-11",
+        "nombre": "Historial de archivo y culpa",
+        "desc": "Versiones de un archivo, quien cambio cada linea.",
+        "priority": "P1",
+        "phase": 2,
+        "mode_support": "both"
+      },
+      {
+        "id": "GIT-12",
+        "nombre": "Worktrees",
+        "desc": "Listar, crear (nueva rama o existente), eliminar y abrir un worktree como nueva sesion.",
+        "priority": "P0",
+        "phase": 2,
+        "mode_support": "both"
+      },
+      {
+        "id": "GIT-13",
+        "nombre": "Stash",
+        "desc": "Guardar con nombre, aplicar, sacar, ver contenido, borrar.",
+        "priority": "P1",
+        "phase": 2,
+        "mode_support": "both"
+      },
+      {
+        "id": "GIT-14",
+        "nombre": "Cherry-pick y revert",
+        "desc": "Desde el historial con vista previa y manejo de conflictos.",
+        "priority": "P1",
+        "phase": 2,
+        "mode_support": "both"
+      },
+      {
+        "id": "GIT-15",
+        "nombre": "Reset y deshacer",
+        "desc": "Reset soft/mixed/hard con aviso de lo que se perdera; visor de reflog con 'volver aqui'.",
+        "priority": "P1",
+        "phase": 2,
+        "mode_support": "both"
+      },
+      {
+        "id": "GIT-16",
+        "nombre": "Rebase interactivo",
+        "desc": "Editor visual de pick/squash/reword/drop con arrastrar y soltar.",
+        "priority": "P2",
+        "phase": 6,
+        "mode_support": "both"
+      },
+      {
+        "id": "GIT-17",
+        "nombre": "Etiquetas",
+        "desc": "Crear, listar, subir y borrar tags.",
+        "priority": "P2",
+        "phase": 6,
+        "mode_support": "both"
+      },
+      {
+        "id": "GIT-18",
+        "nombre": "Mensaje de commit con IA",
+        "desc": "Genera el mensaje a partir del diff en etapas; editable antes de confirmar.",
+        "priority": "P1",
+        "phase": 4,
+        "mode_support": "both"
+      },
+      {
+        "id": "GIT-19",
+        "nombre": "Submodulos",
+        "desc": "Mostrar estado y actualizar.",
+        "priority": "P2",
+        "phase": 6,
+        "mode_support": "both"
+      },
+      {
+        "id": "GIT-20",
+        "nombre": "Pull requests y CI",
+        "desc": "Con la CLI 'gh': listar y crear PR, ver estado de checks.",
+        "priority": "P2",
+        "phase": 6,
+        "mode_support": "both"
+      },
+      {
+        "id": "GIT-21",
+        "nombre": "Rendimiento",
+        "desc": "Un solo comando 'git status --porcelain=v2 -z --branch' con debounce; sin escaneos repetidos; cancelable; no bloquea la UI en repos de 1,5 GB.",
+        "priority": "P0",
+        "phase": 2,
+        "mode_support": "both"
+      }
+    ],
+    "ejecucion": [
+      {
+        "id": "RUN-01",
+        "nombre": "Descubrimiento de tareas",
+        "desc": "Lee package.json (scripts), gulpfile.js (gulp --tasks-simple), webpack.config.*, composer.json (scripts), Makefile y docker-compose.* y las muestra como botones.",
+        "priority": "P0",
+        "phase": 3,
+        "mode_support": "both"
+      },
+      {
+        "id": "RUN-02",
+        "nombre": "Boton Gulp",
+        "desc": "Ejecuta 'gulp' (tarea por defecto) o la tarea elegida en un desplegable; modo watch como proceso de fondo.",
+        "priority": "P0",
+        "phase": 3,
+        "mode_support": "both"
+      },
+      {
+        "id": "RUN-03",
+        "nombre": "Boton npx webpack",
+        "desc": "Ejecuta 'npx webpack' con variantes: desarrollo, produccion (--mode production) y --watch; usa el webpack local del proyecto si existe.",
+        "priority": "P0",
+        "phase": 3,
+        "mode_support": "both"
+      },
+      {
+        "id": "RUN-04",
+        "nombre": "Configuraciones de ejecucion",
+        "desc": "Guardadas en .ide/run.json: comando, carpeta, variables de entorno, node a usar, shell, ejecutar antes/despues, ejecutar en WSL o en Windows.",
+        "priority": "P1",
+        "phase": 3,
+        "mode_support": "both"
+      },
+      {
+        "id": "RUN-05",
+        "nombre": "Panel de salida",
+        "desc": "Colores ANSI, enlaces archivo:linea clicables, busqueda, limpiar, parar y reiniciar, varias ejecuciones a la vez en pestañas, limite de memoria de buffer (por defecto 20.000 lineas).",
+        "priority": "P0",
+        "phase": 3,
+        "mode_support": "both"
+      },
+      {
+        "id": "RUN-06",
+        "nombre": "Problem matchers",
+        "desc": "Convierte errores de webpack, eslint, sass y php en marcadores del editor y en una lista de problemas.",
+        "priority": "P1",
+        "phase": 3,
+        "mode_support": "both"
+      },
+      {
+        "id": "RUN-07",
+        "nombre": "Runtime de Node",
+        "desc": "Elige version: la de nvm (WSL), Volta/nvm-windows/sistema (local) o la indicada en .nvmrc / package.json engines.",
+        "priority": "P0",
+        "phase": 3,
+        "mode_support": "both"
+      },
+      {
+        "id": "RUN-08",
+        "nombre": "Notificaciones",
+        "desc": "Aviso al terminar una tarea larga, con resultado y duracion.",
+        "priority": "P1",
+        "phase": 3,
+        "mode_support": "both"
+      },
+      {
+        "id": "RUN-09",
+        "nombre": "Proteccion de recursos",
+        "desc": "Antes de lanzar tareas pesadas avisa si quedan menos de N MB libres de RAM en WSL o Windows.",
+        "priority": "P1",
+        "phase": 3,
+        "mode_support": "both"
+      },
+      {
+        "id": "RUN-10",
+        "nombre": "Ejecutar tests",
+        "desc": "Detecta PHPUnit, Jest/Vitest y scripts tipo alltests.sh; lista de resultados clicable, repetir fallidos.",
+        "priority": "P2",
+        "phase": 6,
+        "mode_support": "both"
+      },
+      {
+        "id": "RUN-11",
+        "nombre": "Terminal integrada",
+        "desc": "xterm.js con pty; para quien la quiera, no obligatoria.",
+        "priority": "P2",
+        "phase": 6,
+        "mode_support": "both"
+      }
+    ],
+    "docker": [
+      {
+        "id": "DCK-01",
+        "nombre": "Lista de contenedores por proyecto",
+        "desc": "Agrupa por etiqueta de compose y asocia cada grupo al proyecto; estado, puertos y salud.",
+        "priority": "P0",
+        "phase": 3,
+        "mode_support": "both",
+        "nota_local": "Solo si Docker Desktop esta presente; si no, la pestana se oculta."
+      },
+      {
+        "id": "DCK-02",
+        "nombre": "Iniciar, parar y reiniciar",
+        "desc": "Por contenedor, por proyecto y compose up/down; confirmacion en tareas que afecten a la infraestructura compartida (traefik, base de datos).",
+        "priority": "P0",
+        "phase": 3,
+        "mode_support": "both"
+      },
+      {
+        "id": "DCK-03",
+        "nombre": "Registros (logs)",
+        "desc": "Streaming con seguimiento, busqueda, marcas de tiempo, filtro por nivel, descarga.",
+        "priority": "P0",
+        "phase": 3,
+        "mode_support": "both"
+      },
+      {
+        "id": "DCK-04",
+        "nombre": "Memoria y CPU en vivo",
+        "desc": "Grafico pequeno por contenedor y total frente al limite de WSL; alerta si un contenedor supera el 85 % de su limite o si hay riesgo de OOM; detecta codigo de salida 137.",
+        "priority": "P0",
+        "phase": 3,
+        "mode_support": "wsl"
+      },
+      {
+        "id": "DCK-05",
+        "nombre": "Asistente de limpieza",
+        "desc": "Muestra imagenes sin usar, cache de build, volumenes sin contenedor (con su tamano y una vista de su contenido) y lo que se recuperaria de verdad, antes de borrar. Nunca borra volumenes sin confirmacion doble.",
+        "priority": "P1",
+        "phase": 3,
+        "mode_support": "both"
+      },
+      {
+        "id": "DCK-06",
+        "nombre": "Ejecutar comando dentro",
+        "desc": "Abrir un shell o ejecutar un comando en el contenedor.",
+        "priority": "P1",
+        "phase": 3,
+        "mode_support": "both"
+      },
+      {
+        "id": "DCK-07",
+        "nombre": "Limites de memoria",
+        "desc": "Ver y sugerir mem_limit; sugerencias de ajuste de MySQL (innodb_buffer_pool_size) para desarrollo.",
+        "priority": "P2",
+        "phase": 6,
+        "mode_support": "wsl"
+      },
+      {
+        "id": "DCK-08",
+        "nombre": "Vista de rutas de Traefik",
+        "desc": "Lista de routers y servicios para ver a que contenedor llega cada dominio local.",
+        "priority": "P2",
+        "phase": 6,
+        "mode_support": "wsl"
+      },
+      {
+        "id": "DCK-09",
+        "nombre": "Estado de WSL",
+        "desc": "RAM total y usada, swap, version, distros y boton 'liberar cache' (drop_caches via sysctl solo si se puede sin sudo).",
+        "priority": "P1",
+        "phase": 3,
+        "mode_support": "wsl"
+      }
+    ],
+    "ia": [
+      {
+        "id": "AI-01",
+        "nombre": "Sesiones en pestañas",
+        "desc": "Una pestaña por sesion; crear, reanudar, bifurcar (fork), cerrar y archivar; titulo automatico y editable; carpeta/worktree propios.",
+        "priority": "P0",
+        "phase": 4,
+        "mode_support": "both"
+      },
+      {
+        "id": "AI-02",
+        "nombre": "Chat con streaming",
+        "desc": "Markdown, bloques de codigo con colores y boton copiar/aplicar, imagenes, tablas; autoscroll inteligente; mensajes en cola mientras trabaja.",
+        "priority": "P0",
+        "phase": 4,
+        "mode_support": "both"
+      },
+      {
+        "id": "AI-03",
+        "nombre": "Tarjetas de herramientas",
+        "desc": "Cada lectura, edicion, comando o busqueda de la IA aparece como tarjeta plegable con su resultado; los comandos largos muestran salida en vivo.",
+        "priority": "P0",
+        "phase": 4,
+        "mode_support": "both"
+      },
+      {
+        "id": "AI-04",
+        "nombre": "Subagentes",
+        "desc": "Arbol visible de subagentes con estado, descripcion y resultado; se pueden plegar o abrir.",
+        "priority": "P0",
+        "phase": 4,
+        "mode_support": "both"
+      },
+      {
+        "id": "AI-05",
+        "nombre": "Permisos",
+        "desc": "Peticiones de permiso como tarjetas con aprobar, denegar, aprobar siempre en esta sesion/proyecto; modos: preguntar, aceptar ediciones, plan, automatico; el modo por defecto es preguntar.",
+        "priority": "P0",
+        "phase": 4,
+        "mode_support": "both"
+      },
+      {
+        "id": "AI-06",
+        "nombre": "Panel de cambios de la IA",
+        "desc": "Lista de archivos tocados en la sesion con +N -M, diff por bloque con aceptar/rechazar, abrir en Codigo, deshacer todo (puntos de control).",
+        "priority": "P0",
+        "phase": 4,
+        "mode_support": "both"
+      },
+      {
+        "id": "AI-07",
+        "nombre": "Cara Codigo sincronizada",
+        "desc": "Cuando la IA edita un archivo, el editor lo abre y lo muestra con el cambio resaltado (seguir al agente) o solo marca la pestaña; configurable.",
+        "priority": "P0",
+        "phase": 4,
+        "mode_support": "both"
+      },
+      {
+        "id": "AI-08",
+        "nombre": "Contexto",
+        "desc": "Menciones @archivo y @carpeta con autocompletado, arrastrar archivos, pegar imagenes, adjuntar seleccion del editor (Ctrl+Alt+K), enviar error de la salida o del log como contexto.",
+        "priority": "P0",
+        "phase": 4,
+        "mode_support": "both"
+      },
+      {
+        "id": "AI-09",
+        "nombre": "Comandos, skills y MCP",
+        "desc": "Lista y autocompletado de /comandos y skills existentes; muestra servidores MCP configurados y su estado; lee la configuracion de Claude Code ya existente (CLAUDE.md, settings, plugins).",
+        "priority": "P1",
+        "phase": 4,
+        "mode_support": "both"
+      },
+      {
+        "id": "AI-10",
+        "nombre": "Modelo y esfuerzo",
+        "desc": "Selector de modelo y nivel de esfuerzo por sesion con valores por defecto globales.",
+        "priority": "P0",
+        "phase": 4,
+        "mode_support": "both"
+      },
+      {
+        "id": "AI-11",
+        "nombre": "Uso y coste",
+        "desc": "Medidor de ventana de contexto, tokens y coste estimado por sesion y total del dia.",
+        "priority": "P1",
+        "phase": 4,
+        "mode_support": "both"
+      },
+      {
+        "id": "AI-12",
+        "nombre": "Importar sesiones existentes",
+        "desc": "Lee ~/.claude/projects (JSONL) para listar las ~50 sesiones de ahora, con su carpeta, titulo y fecha, y poder reanudarlas.",
+        "priority": "P0",
+        "phase": 4,
+        "mode_support": "both"
+      },
+      {
+        "id": "AI-13",
+        "nombre": "Limite de sesiones vivas y reposo",
+        "desc": "Maximo de sesiones con proceso activo (por defecto 3); las inactivas se duermen tras N minutos y se reanudan al abrirlas; aviso cuando se supera el presupuesto de RAM.",
+        "priority": "P0",
+        "phase": 4,
+        "mode_support": "both"
+      },
+      {
+        "id": "AI-14",
+        "nombre": "Notificaciones",
+        "desc": "Aviso del sistema y marca en la pestaña cuando una sesion necesita permiso, termina o falla; opcion de no molestar.",
+        "priority": "P0",
+        "phase": 4,
+        "mode_support": "both"
+      },
+      {
+        "id": "AI-15",
+        "nombre": "Detener y reanudar",
+        "desc": "Parar la ejecucion (Esc), reintentar ultimo mensaje, editar mensaje anterior y reiniciar desde ahi.",
+        "priority": "P0",
+        "phase": 4,
+        "mode_support": "both"
+      },
+      {
+        "id": "AI-16",
+        "nombre": "Aislamiento por worktree",
+        "desc": "Opcion de crear automaticamente un worktree para una sesion y devolver los cambios como rama o parche.",
+        "priority": "P1",
+        "phase": 4,
+        "mode_support": "both"
+      },
+      {
+        "id": "AI-17",
+        "nombre": "Plantillas de prompts",
+        "desc": "Biblioteca de mensajes frecuentes con variables (archivo, rama, seleccion).",
+        "priority": "P1",
+        "phase": 5,
+        "mode_support": "both"
+      },
+      {
+        "id": "AI-18",
+        "nombre": "Edicion rapida en linea",
+        "desc": "Seleccionar codigo, pulsar un atajo, describir el cambio y ver el diff en el sitio.",
+        "priority": "P1",
+        "phase": 5,
+        "mode_support": "both"
+      },
+      {
+        "id": "AI-19",
+        "nombre": "Explicar seleccion / error",
+        "desc": "Acciones de contexto para explicar, documentar o arreglar lo seleccionado.",
+        "priority": "P1",
+        "phase": 5,
+        "mode_support": "both"
+      },
+      {
+        "id": "AI-20",
+        "nombre": "Deteccion del Claude instalado",
+        "desc": "Busca el ejecutable de Claude Code del equipo (ver seccion motor_ia), comprueba la version minima y que haya sesion iniciada, permite elegir la ruta a mano y avisa si falta. El IDE no usa ni pide API keys de Anthropic.",
+        "priority": "P1",
+        "phase": 4,
+        "mode_support": "both"
+      },
+      {
+        "id": "AI-21",
+        "nombre": "Envio a varias sesiones",
+        "desc": "Mandar el mismo mensaje a varias sesiones o proyectos a la vez (por ejemplo 'revisa los tests') y comparar respuestas en el centro de mando.",
+        "priority": "P2",
+        "phase": 6,
+        "mode_support": "both"
+      },
+      {
+        "id": "AI-22",
+        "nombre": "Autenticacion",
+        "desc": "Usa la sesion ya iniciada de Claude Code en el equipo; el IDE no extrae, copia ni reenvia tokens y no pide ni guarda claves de API. Si no hay sesion, guia al usuario para iniciarla con el CLI oficial.",
+        "priority": "P0",
+        "phase": 4,
+        "mode_support": "both"
+      },
+      {
+        "id": "AI-23",
+        "nombre": "Ubicacion de la sesion",
+        "desc": "Al crear una sesion se elige PC o nube; cada pestana y tarjeta muestra la etiqueta PC o Nube.",
+        "priority": "P0",
+        "phase": 4,
+        "mode_support": "both"
+      },
+      {
+        "id": "AI-24",
+        "nombre": "Pasar a la nube",
+        "desc": "Commit WIP con confirmacion, push, resumen editable y claude --cloud; la sesion local queda dormida y enlazada.",
+        "priority": "P0",
+        "phase": 4,
+        "mode_support": "both"
+      },
+      {
+        "id": "AI-25",
+        "nombre": "Traer al PC",
+        "desc": "git fetch, proteccion de cambios locales (stash o worktree), claude --teleport y diff en el editor.",
+        "priority": "P0",
+        "phase": 4,
+        "mode_support": "both"
+      },
+      {
+        "id": "AI-26",
+        "nombre": "Visible en el movil",
+        "desc": "Opcion por sesion (o por defecto) para lanzar las del PC con --remote-control.",
+        "priority": "P1",
+        "phase": 4,
+        "mode_support": "both"
+      },
+      {
+        "id": "AI-27",
+        "nombre": "Comprobador de paridad",
+        "desc": "Revisa el proyecto y avisa de lo que impedira que funcione en la nube; genera el script de arranque del entorno.",
+        "priority": "P1",
+        "phase": 5,
+        "mode_support": "both"
+      }
+    ],
+    "ajustes": [
+      {
+        "id": "SET-01",
+        "nombre": "Ajustes visuales y en JSON",
+        "desc": "Pantalla con categorias y buscador, y editor JSON equivalente; cambios en vivo; restablecer por ajuste.",
+        "priority": "P0",
+        "phase": 1,
+        "mode_support": "both"
+      },
+      {
+        "id": "SET-02",
+        "nombre": "Capas de ajustes",
+        "desc": "Valores por defecto < usuario/perfil < proyecto (.ide/settings.json) < sesion.",
+        "priority": "P1",
+        "phase": 5,
+        "mode_support": "both"
+      },
+      {
+        "id": "SET-03",
+        "nombre": "Exportar e importar",
+        "desc": "Ajustes, atajos y temas en un archivo.",
+        "priority": "P1",
+        "phase": 5,
+        "mode_support": "both"
+      },
+      {
+        "id": "SET-04",
+        "nombre": "Panel de rendimiento",
+        "desc": "RAM del IDE, del servicio, de cada sesion y de cada contenedor; boton para dormir sesiones o parar contenedores.",
+        "priority": "P0",
+        "phase": 5,
+        "mode_support": "both"
+      }
+    ],
+    "atajos": [
+      {
+        "id": "KEY-01",
+        "nombre": "Preajuste PhpStorm",
+        "desc": "Mapa de teclas compatible con PhpStorm por defecto.",
+        "priority": "P0",
+        "phase": 1,
+        "mode_support": "both"
+      },
+      {
+        "id": "KEY-02",
+        "nombre": "Preajuste VS Code",
+        "desc": "Alternativo.",
+        "priority": "P1",
+        "phase": 5,
+        "mode_support": "both"
+      },
+      {
+        "id": "KEY-03",
+        "nombre": "Personalizacion",
+        "desc": "Cambiar cualquier atajo, detectar conflictos, acordes (Ctrl+K Ctrl+C), exportar.",
+        "priority": "P0",
+        "phase": 1,
+        "mode_support": "both"
+      },
+      {
+        "id": "KEY-04",
+        "nombre": "Hoja de atajos",
+        "desc": "Pantalla con todos los atajos buscables (Ctrl+Alt+/).",
+        "priority": "P1",
+        "phase": 5,
+        "mode_support": "both"
+      }
+    ]
+  },
   "atajos_de_teclado_por_defecto": {
     "nota": "Preajuste 'phpstorm'. Los marcados 'conflicto' chocan con atajos de PhpStorm y se proponen cambios; el usuario decide.",
     "archivo_y_navegacion": [
-      { "accion": "Ir a archivo", "atajo": "Ctrl+Shift+N" },
-      { "accion": "Archivos recientes", "atajo": "Ctrl+E" },
-      { "accion": "Buscar en todas partes", "atajo": "Shift Shift" },
-      { "accion": "Paleta de comandos / buscar accion", "atajo": "Ctrl+Shift+A" },
-      { "accion": "Ir a linea", "atajo": "Ctrl+G" },
-      { "accion": "Ir a simbolo", "atajo": "Ctrl+Alt+Shift+N" },
-      { "accion": "Atras / adelante", "atajo": "Ctrl+Alt+Izquierda / Derecha" },
-      { "accion": "Mostrar/ocultar arbol", "atajo": "Alt+1" },
-      { "accion": "Cerrar pestana", "atajo": "Ctrl+F4" },
-      { "accion": "Siguiente / anterior pestana", "atajo": "Alt+Derecha / Alt+Izquierda" },
-      { "accion": "Guardar todo", "atajo": "Ctrl+S" }
+      {
+        "accion": "Ir a archivo",
+        "atajo": "Ctrl+Shift+N"
+      },
+      {
+        "accion": "Archivos recientes",
+        "atajo": "Ctrl+E"
+      },
+      {
+        "accion": "Buscar en todas partes",
+        "atajo": "Shift Shift"
+      },
+      {
+        "accion": "Paleta de comandos / buscar accion",
+        "atajo": "Ctrl+Shift+A"
+      },
+      {
+        "accion": "Ir a linea",
+        "atajo": "Ctrl+G"
+      },
+      {
+        "accion": "Ir a simbolo",
+        "atajo": "Ctrl+Alt+Shift+N"
+      },
+      {
+        "accion": "Atras / adelante",
+        "atajo": "Ctrl+Alt+Izquierda / Derecha"
+      },
+      {
+        "accion": "Mostrar/ocultar arbol",
+        "atajo": "Alt+1"
+      },
+      {
+        "accion": "Cerrar pestana",
+        "atajo": "Ctrl+F4"
+      },
+      {
+        "accion": "Siguiente / anterior pestana",
+        "atajo": "Alt+Derecha / Alt+Izquierda"
+      },
+      {
+        "accion": "Guardar todo",
+        "atajo": "Ctrl+S"
+      }
     ],
     "edicion": [
-      { "accion": "Duplicar linea", "atajo": "Ctrl+D" },
-      { "accion": "Borrar linea", "atajo": "Ctrl+Y" },
-      { "accion": "Mover linea arriba/abajo", "atajo": "Alt+Shift+Arriba/Abajo" },
-      { "accion": "Comentar linea / bloque", "atajo": "Ctrl+/ , Ctrl+Shift+/" },
-      { "accion": "Ampliar / reducir seleccion", "atajo": "Ctrl+W / Ctrl+Shift+W" },
-      { "accion": "Seleccionar siguiente aparicion", "atajo": "Alt+J" },
-      { "accion": "Seleccionar todas las apariciones", "atajo": "Ctrl+Alt+Shift+J" },
-      { "accion": "Reformatear", "atajo": "Ctrl+Alt+L" },
-      { "accion": "Plegar / desplegar", "atajo": "Ctrl+- / Ctrl+=" },
-      { "accion": "Buscar en archivo / reemplazar", "atajo": "Ctrl+F / Ctrl+R" },
-      { "accion": "Buscar en todos los archivos / reemplazar", "atajo": "Ctrl+Shift+F / Ctrl+Shift+R" },
-      { "accion": "Siguiente / anterior coincidencia", "atajo": "F3 / Shift+F3" },
-      { "accion": "Renombrar archivo", "atajo": "Shift+F6 / F2 en arbol" }
+      {
+        "accion": "Duplicar linea",
+        "atajo": "Ctrl+D"
+      },
+      {
+        "accion": "Borrar linea",
+        "atajo": "Ctrl+Y"
+      },
+      {
+        "accion": "Mover linea arriba/abajo",
+        "atajo": "Alt+Shift+Arriba/Abajo"
+      },
+      {
+        "accion": "Comentar linea / bloque",
+        "atajo": "Ctrl+/ , Ctrl+Shift+/"
+      },
+      {
+        "accion": "Ampliar / reducir seleccion",
+        "atajo": "Ctrl+W / Ctrl+Shift+W"
+      },
+      {
+        "accion": "Seleccionar siguiente aparicion",
+        "atajo": "Alt+J"
+      },
+      {
+        "accion": "Seleccionar todas las apariciones",
+        "atajo": "Ctrl+Alt+Shift+J"
+      },
+      {
+        "accion": "Reformatear",
+        "atajo": "Ctrl+Alt+L"
+      },
+      {
+        "accion": "Plegar / desplegar",
+        "atajo": "Ctrl+- / Ctrl+="
+      },
+      {
+        "accion": "Buscar en archivo / reemplazar",
+        "atajo": "Ctrl+F / Ctrl+R"
+      },
+      {
+        "accion": "Buscar en todos los archivos / reemplazar",
+        "atajo": "Ctrl+Shift+F / Ctrl+Shift+R"
+      },
+      {
+        "accion": "Siguiente / anterior coincidencia",
+        "atajo": "F3 / Shift+F3"
+      },
+      {
+        "accion": "Renombrar archivo",
+        "atajo": "Shift+F6 / F2 en arbol"
+      }
     ],
     "git_y_ejecucion": [
-      { "accion": "Commit", "atajo": "Ctrl+K (PhpStorm). Conflicto con el modo Codigo propuesto." },
-      { "accion": "Push", "atajo": "Ctrl+Shift+K" },
-      { "accion": "Actualizar proyecto (pull)", "atajo": "Ctrl+T" },
-      { "accion": "Cambiar de rama", "atajo": "Ctrl+Shift+`" },
-      { "accion": "Ejecutar tarea por defecto", "atajo": "Shift+F10" },
-      { "accion": "Parar ejecucion", "atajo": "Ctrl+F2" }
+      {
+        "accion": "Commit",
+        "atajo": "Ctrl+K (PhpStorm). Conflicto con el modo Codigo propuesto."
+      },
+      {
+        "accion": "Push",
+        "atajo": "Ctrl+Shift+K"
+      },
+      {
+        "accion": "Actualizar proyecto (pull)",
+        "atajo": "Ctrl+T"
+      },
+      {
+        "accion": "Cambiar de rama",
+        "atajo": "Ctrl+Shift+`"
+      },
+      {
+        "accion": "Ejecutar tarea por defecto",
+        "atajo": "Shift+F10"
+      },
+      {
+        "accion": "Parar ejecucion",
+        "atajo": "Ctrl+F2"
+      }
     ],
     "ia_y_vistas": [
-      { "accion": "Modo solo IA", "atajo": "Ctrl+Alt+1", "nota": "Sustituye a la propuesta Ctrl+J, que choca con plantillas en vivo de PhpStorm" },
-      { "accion": "Modo mixto", "atajo": "Ctrl+Alt+2", "nota": "Sustituye a Ctrl+L" },
-      { "accion": "Modo solo Codigo", "atajo": "Ctrl+Alt+3", "nota": "Sustituye a Ctrl+K, que es Commit en PhpStorm" },
-      { "accion": "Alternar cara IA/Codigo", "atajo": "Ctrl+Alt+Tab" },
-      { "accion": "Nueva sesion", "atajo": "Ctrl+Alt+N" },
-      { "accion": "Centro de mando de sesiones", "atajo": "Ctrl+Shift+M", "nota": "Ctrl+Shift+A queda para la paleta, como en PhpStorm" },
-      { "accion": "Enviar seleccion a la IA", "atajo": "Ctrl+Alt+K" },
-      { "accion": "Edicion rapida con IA", "atajo": "Ctrl+Shift+I" },
-      { "accion": "Parar IA", "atajo": "Esc" },
-      { "accion": "Abrir/cerrar cajon inferior", "atajo": "Ctrl+`" },
-      { "accion": "Cambiar de perfil", "atajo": "Ctrl+Alt+P" },
-      { "accion": "Ir a sesion 1..9", "atajo": "Alt+1..9 con tecla modificadora en el modo IA (a decidir)" }
+      {
+        "accion": "Modo solo IA",
+        "atajo": "Ctrl+Shift+1",
+        "nota": "Ctrl+Alt+1 equivale a AltGr+1 (|) en el teclado espanol"
+      },
+      {
+        "accion": "Modo mixto",
+        "atajo": "Ctrl+Shift+2",
+        "nota": "Ctrl+Alt+2 equivale a AltGr+2 (@)"
+      },
+      {
+        "accion": "Modo solo Codigo",
+        "atajo": "Ctrl+Shift+3",
+        "nota": "Ctrl+Alt+3 equivale a AltGr+3 (#)"
+      },
+      {
+        "accion": "Alternar cara IA/Codigo",
+        "atajo": "Ctrl+Shift+X",
+        "nota": "Ctrl+Alt+Tab lo reserva Windows (selector de ventanas); comprobar en fase 1 contra el keymap de PhpStorm"
+      },
+      {
+        "accion": "Nueva sesion",
+        "atajo": "Ctrl+Alt+N"
+      },
+      {
+        "accion": "Centro de mando de sesiones",
+        "atajo": "Ctrl+Shift+M",
+        "nota": "Ctrl+Shift+A queda para la paleta, como en PhpStorm"
+      },
+      {
+        "accion": "Enviar seleccion a la IA",
+        "atajo": "Ctrl+Alt+K"
+      },
+      {
+        "accion": "Edicion rapida con IA",
+        "atajo": "Ctrl+Shift+I"
+      },
+      {
+        "accion": "Parar IA",
+        "atajo": "Esc"
+      },
+      {
+        "accion": "Abrir/cerrar cajon inferior",
+        "atajo": "Ctrl+`"
+      },
+      {
+        "accion": "Cambiar de perfil",
+        "atajo": "Ctrl+Alt+P"
+      },
+      {
+        "accion": "Ir a sesion 1..9",
+        "atajo": "Alt+1..9 con tecla modificadora en el modo IA (a decidir)"
+      },
+      {
+        "accion": "Pasar la sesion a la nube / traerla al PC",
+        "atajo": "Ctrl+Shift+Y",
+        "nota": "Ctrl+Shift+U es cambiar mayusculas en PhpStorm; comprobar en fase 1 contra el keymap"
+      }
     ]
   },
-
   "ajustes_disponibles": {
-    "apariencia": ["tema", "familia y tamano de fuente de interfaz", "familia y tamano de fuente del editor", "ligaduras", "altura de linea", "densidad (compacta, normal, comoda)", "zoom", "animaciones", "idioma", "mostrar barra de estado y elementos opcionales"],
-    "editor": ["tab size", "insertSpaces", "detectIndentation", "rulers", "renderWhitespace", "guias de indentacion", "wordWrap", "formatOnSave (por defecto off)", "trimTrailingWhitespace (por defecto off)", "insertFinalNewline (por defecto off)", "autoguardado", "minimapa", "migas de pan", "sticky scroll", "bracket pair colorization", "smooth scrolling", "cursor", "umbral de archivo grande"],
-    "archivos": ["excluidos del arbol", "excluidos de la busqueda", "excluidos del vigilante de archivos", "codificacion por defecto", "fin de linea por defecto", "confirmar antes de borrar"],
-    "git": ["identidad por perfil", "pull con rebase o merge", "firmar commits", "plantilla de mensaje", "confirmaciones de acciones peligrosas", "intervalo de refresco", "mostrar culpa en linea"],
-    "ejecucion": ["shell por defecto (PowerShell, cmd, bash)", "node a usar", "buffer de salida", "problem matchers", "notificaciones al terminar"],
-    "docker": ["activar panel", "intervalo de estadisticas", "umbral de alerta de memoria", "confirmar acciones en servicios compartidos"],
-    "ia": ["modelo por defecto", "esfuerzo por defecto", "modo de permisos por defecto", "maximo de sesiones vivas", "minutos hasta dormir", "seguir al agente en el editor", "notificaciones", "ruta del ejecutable de claude (autodetectada)", "carpeta de sesiones a importar"],
-    "rendimiento": ["presupuesto de RAM del IDE", "presupuesto de RAM de sesiones", "limite de resultados de busqueda", "limite de lineas de salida", "desactivar funciones pesadas con RAM baja"],
-    "perfiles": ["modo (wsl/local)", "distro de WSL", "ruta de git, rg, node (local)", "ruta del ejecutable de claude (local)"],
-    "avanzado": ["registro de depuracion", "carpeta de datos", "reiniciar servicios", "restablecer todo"]
+    "apariencia": [
+      "tema",
+      "familia y tamano de fuente de interfaz",
+      "familia y tamano de fuente del editor",
+      "ligaduras",
+      "altura de linea",
+      "densidad (compacta, normal, comoda)",
+      "zoom",
+      "animaciones",
+      "idioma",
+      "mostrar barra de estado y elementos opcionales"
+    ],
+    "editor": [
+      "tab size",
+      "insertSpaces",
+      "detectIndentation",
+      "rulers",
+      "renderWhitespace",
+      "guias de indentacion",
+      "wordWrap",
+      "formatOnSave (por defecto off)",
+      "trimTrailingWhitespace (por defecto off)",
+      "insertFinalNewline (por defecto off)",
+      "autoguardado",
+      "minimapa",
+      "migas de pan",
+      "sticky scroll",
+      "bracket pair colorization",
+      "smooth scrolling",
+      "cursor",
+      "umbral de archivo grande"
+    ],
+    "archivos": [
+      "excluidos del arbol",
+      "excluidos de la busqueda",
+      "excluidos del vigilante de archivos",
+      "codificacion por defecto",
+      "fin de linea por defecto",
+      "confirmar antes de borrar"
+    ],
+    "git": [
+      "identidad por perfil",
+      "pull con rebase o merge",
+      "firmar commits",
+      "plantilla de mensaje",
+      "confirmaciones de acciones peligrosas",
+      "intervalo de refresco",
+      "mostrar culpa en linea"
+    ],
+    "ejecucion": [
+      "shell por defecto (PowerShell, cmd, bash)",
+      "node a usar",
+      "buffer de salida",
+      "problem matchers",
+      "notificaciones al terminar"
+    ],
+    "docker": [
+      "activar panel",
+      "intervalo de estadisticas",
+      "umbral de alerta de memoria",
+      "confirmar acciones en servicios compartidos"
+    ],
+    "ia": [
+      "modelo por defecto",
+      "esfuerzo por defecto",
+      "modo de permisos por defecto",
+      "maximo de sesiones vivas",
+      "minutos hasta dormir",
+      "seguir al agente en el editor",
+      "notificaciones",
+      "ruta del ejecutable de claude (autodetectada)",
+      "carpeta de sesiones a importar"
+    ],
+    "rendimiento": [
+      "presupuesto de RAM del IDE",
+      "presupuesto de RAM de sesiones",
+      "limite de resultados de busqueda",
+      "limite de lineas de salida",
+      "desactivar funciones pesadas con RAM baja"
+    ],
+    "perfiles": [
+      "modo (wsl/local)",
+      "distro de WSL",
+      "ruta de git, rg, node (local)",
+      "ruta del ejecutable de claude (local)"
+    ],
+    "avanzado": [
+      "registro de depuracion",
+      "carpeta de datos",
+      "reiniciar servicios",
+      "restablecer todo"
+    ]
   },
-
   "rendimiento_y_recursos": {
     "presupuesto_de_ram_mb": {
       "ide_windows_total": "400-500 (objetivo duro 450)",
@@ -464,14 +1801,38 @@
       "tope_sesiones_vivas_por_defecto": 3
     },
     "objetivos_de_latencia": [
-      { "operacion": "arranque en frio hasta ventana usable", "objetivo": "menos de 2 s (servicio WSL conecta en segundo plano)" },
-      { "operacion": "abrir archivo de 2.000 lineas", "objetivo": "menos de 150 ms" },
-      { "operacion": "latencia de escritura", "objetivo": "menos de 16 ms por pulsacion" },
-      { "operacion": "ir a archivo (primer resultado)", "objetivo": "menos de 50 ms con indice caliente" },
-      { "operacion": "busqueda de texto (primeros resultados)", "objetivo": "menos de 300 ms en un repo de 1,5 GB" },
-      { "operacion": "git status en repo grande", "objetivo": "menos de 400 ms" },
-      { "operacion": "abrir arbol con 100.000 archivos", "objetivo": "menos de 200 ms (solo nivel visible)" },
-      { "operacion": "cambio de pestana de sesion", "objetivo": "menos de 100 ms" }
+      {
+        "operacion": "arranque en frio hasta ventana usable",
+        "objetivo": "menos de 2 s (servicio WSL conecta en segundo plano)"
+      },
+      {
+        "operacion": "abrir archivo de 2.000 lineas",
+        "objetivo": "menos de 150 ms"
+      },
+      {
+        "operacion": "latencia de escritura",
+        "objetivo": "menos de 16 ms por pulsacion"
+      },
+      {
+        "operacion": "ir a archivo (primer resultado)",
+        "objetivo": "menos de 50 ms con indice caliente"
+      },
+      {
+        "operacion": "busqueda de texto (primeros resultados)",
+        "objetivo": "menos de 300 ms en un repo de 1,5 GB"
+      },
+      {
+        "operacion": "git status en repo grande",
+        "objetivo": "menos de 400 ms"
+      },
+      {
+        "operacion": "abrir arbol con 100.000 archivos",
+        "objetivo": "menos de 200 ms (solo nivel visible)"
+      },
+      {
+        "operacion": "cambio de pestana de sesion",
+        "objetivo": "menos de 100 ms"
+      }
     ],
     "tecnicas": [
       "Carga diferida: Monaco, workers de lenguajes, vista de git, vista de Docker y el editor de merge se cargan al usarse.",
@@ -492,14 +1853,28 @@
       "Detector de sesiones 'durmientes' reanudables para liberar RAM con un clic."
     ],
     "recomendaciones_de_entorno": [
-      { "tema": "RAM de Windows", "detalle": "Con 0,5 GB libres el sistema usa disco como memoria. Liberar PhpStorm, Chrome y Slack mejora mas que cualquier ajuste del IDE." },
-      { "tema": ".wslconfig", "detalle": "Subir memory de 5 GB a 6-7 GB solo despues de liberar RAM en Windows." },
-      { "tema": "Plan de energia", "detalle": "Pasar de Equilibrado a Alto rendimiento cuando este enchufado." },
-      { "tema": "ESET", "detalle": "Excluir docker_data.vhdx, el vhdx de Ubuntu y los procesos de Docker y WSL del escaneo en tiempo real (requiere IT si esta gestionado)." },
-      { "tema": "Disco C:", "detalle": "Dejar mas de 25 GB libres mejora la escritura del SSD." }
+      {
+        "tema": "RAM de Windows",
+        "detalle": "Con 0,5 GB libres el sistema usa disco como memoria. Liberar PhpStorm, Chrome y Slack mejora mas que cualquier ajuste del IDE."
+      },
+      {
+        "tema": ".wslconfig",
+        "detalle": "Subir memory de 5 GB a 6-7 GB solo despues de liberar RAM en Windows."
+      },
+      {
+        "tema": "Plan de energia",
+        "detalle": "Pasar de Equilibrado a Alto rendimiento cuando este enchufado."
+      },
+      {
+        "tema": "ESET",
+        "detalle": "Excluir docker_data.vhdx, el vhdx de Ubuntu y los procesos de Docker y WSL del escaneo en tiempo real (requiere IT si esta gestionado)."
+      },
+      {
+        "tema": "Disco C:",
+        "detalle": "Dejar mas de 25 GB libres mejora la escritura del SSD."
+      }
     ]
   },
-
   "motor_ia": {
     "descripcion": "El IDE no incluye ni llama a ninguna API de IA. Lanza el Claude Code que ya existe en el equipo y habla con el por su salida estructurada (stream-json), igual que lo hace la app de escritorio.",
     "principios": [
@@ -509,19 +1884,44 @@
       "El IDE no controla la app de escritorio de Claude ni comparte procesos con ella; solo usa el mismo ejecutable y el mismo historial."
     ],
     "deteccion_del_ejecutable": {
-      "wsl": ["'claude' en el PATH de la distro", "~/.local/bin/claude", "binario global de npm bajo ~/.nvm/versions/node/*/bin/claude", "ruta elegida a mano en ajustes"],
-      "windows_local": ["'claude' en el PATH de Windows", "el binario que trae la app de escritorio de Claude (carpeta 'claude-code' dentro de AppData/Local/Claude-Data/..., ruta exacta por confirmar en la fase 0)", "instalacion de npm global del usuario", "ruta elegida a mano en ajustes"]
+      "wsl": [
+        "'claude' en el PATH de la distro",
+        "~/.local/bin/claude",
+        "binario global de npm bajo ~/.nvm/versions/node/*/bin/claude",
+        "ruta elegida a mano en ajustes"
+      ],
+      "windows_local": [
+        "'claude' en el PATH de Windows",
+        "el binario que trae la app de escritorio de Claude (carpeta 'claude-code' dentro de AppData/Local/Claude-Data/..., ruta exacta por confirmar en la fase 0)",
+        "instalacion de npm global del usuario",
+        "ruta elegida a mano en ajustes"
+      ]
     },
-    "comprobaciones_al_arrancar": ["el ejecutable existe y responde a --version", "version igual o superior a la minima soportada (se fija en la fase 0)", "hay sesion iniciada; si no, se explica como iniciarla con el CLI oficial y no se intenta de otra forma"],
+    "comprobaciones_al_arrancar": [
+      "el ejecutable existe y responde a --version",
+      "version igual o superior a la minima soportada (se fija en la fase 0)",
+      "hay sesion iniciada; si no, se explica como iniciarla con el CLI oficial y no se intenta de otra forma"
+    ],
     "si_falta_claude": "La cara IA muestra una guia en espanol con los pasos y un boton 'volver a comprobar'; el resto del IDE (editor, git, busqueda, Docker) sigue funcionando.",
     "concurrencia_con_la_app_de_escritorio": "Si una sesion esta viva en otro proceso (app de escritorio), el IDE lo detecta y muestra la sesion en solo lectura o pide reanudarla aqui, para evitar escrituras simultaneas sobre el mismo historial.",
     "compatibilidad": "Capa 'AiEngine' aislada: si cambia el formato de eventos del CLI se ajusta en un unico sitio; pruebas con transcripciones grabadas (ver calidad_y_pruebas).",
-    "pendiente_de_verificar_en_fase_0": ["ruta exacta y version del binario que trae la app de escritorio", "que flags de stream-json y reanudacion estan disponibles en la version instalada", "comportamiento de permisos sin terminal interactiva"]
+    "pendiente_de_verificar_en_fase_0": [
+      "ruta exacta y version del binario que trae la app de escritorio",
+      "que flags de stream-json y reanudacion estan disponibles en la version instalada",
+      "comportamiento de permisos sin terminal interactiva"
+    ]
   },
-
   "integracion_wsl": {
-    "descubrimiento": ["wsl.exe -l -v para distros y estado", "elegir distro por defecto en el perfil", "iniciar la distro bajo demanda"],
-    "servicio": ["ided desplegado en ~/.ide sin sudo", "Node de nvm si existe, Node portable si no", "ripgrep estatico en ~/.ide/bin"],
+    "descubrimiento": [
+      "wsl.exe -l -v para distros y estado",
+      "elegir distro por defecto en el perfil",
+      "iniciar la distro bajo demanda"
+    ],
+    "servicio": [
+      "ided desplegado en ~/.ide sin sudo",
+      "Node de nvm si existe, Node portable si no",
+      "ripgrep estatico en ~/.ide/bin"
+    ],
     "docker": "Usa el CLI y el socket de Docker Desktop integrados en la distro; si no estan, muestra la guia para activarlos en lugar de fallar.",
     "git_y_credenciales": "Git de la distro; credenciales con Git Credential Manager de Windows si esta configurado en ~/.gitconfig; no se tocan los ajustes globales sin pedirlo.",
     "rutas": "wslpath para traducir; apertura en Explorador via \\\\wsl.localhost\\<distro>\\...",
@@ -534,17 +1934,37 @@
       "Las tildes y caracteres especiales en nombres pueden fallar al cruzar wsl.exe: pasar argumentos en JSON por stdin."
     ]
   },
-
   "modo_local_sin_wsl": {
     "descripcion": "Perfil personal: todo corre en Windows sin WSL. Misma interfaz que el perfil trabajo.",
     "componentes": [
-      { "pieza": "git", "origen": "git.exe del sistema; si no existe, ofrece incluir 'PortableGit' en la carpeta de datos del perfil (descarga con checksum, sin admin)" },
-      { "pieza": "ripgrep", "origen": "rg.exe incluido en el instalador" },
-      { "pieza": "node para tareas", "origen": "el del sistema, Volta o nvm-windows; si no hay, se ofrece instalar Volta por usuario o se usa el runtime de Electron solo para el propio IDE (no para el proyecto)" },
-      { "pieza": "shell", "origen": "PowerShell 5.1/7 o cmd; Git Bash si existe; elegible por proyecto" },
-      { "pieza": "claude CLI", "origen": "el Claude Code ya instalado en el equipo: el que haya en el PATH o el que trae la app de escritorio de Claude; el IDE detecta la ruta y guia si falta (ver motor_ia)" },
-      { "pieza": "Docker", "origen": "Docker Desktop si esta instalado (named pipe); si no, el panel se oculta" },
-      { "pieza": "vigilancia de archivos", "origen": "@parcel/watcher" }
+      {
+        "pieza": "git",
+        "origen": "git.exe del sistema; si no existe, ofrece incluir 'PortableGit' en la carpeta de datos del perfil (descarga con checksum, sin admin)"
+      },
+      {
+        "pieza": "ripgrep",
+        "origen": "rg.exe incluido en el instalador"
+      },
+      {
+        "pieza": "node para tareas",
+        "origen": "el del sistema, Volta o nvm-windows; si no hay, se ofrece instalar Volta por usuario o se usa el runtime de Electron solo para el propio IDE (no para el proyecto)"
+      },
+      {
+        "pieza": "shell",
+        "origen": "PowerShell 5.1/7 o cmd; Git Bash si existe; elegible por proyecto"
+      },
+      {
+        "pieza": "claude CLI",
+        "origen": "el Claude Code ya instalado en el equipo: el que haya en el PATH o el que trae la app de escritorio de Claude; el IDE detecta la ruta y guia si falta (ver motor_ia)"
+      },
+      {
+        "pieza": "Docker",
+        "origen": "Docker Desktop si esta instalado (named pipe); si no, el panel se oculta"
+      },
+      {
+        "pieza": "vigilancia de archivos",
+        "origen": "@parcel/watcher"
+      }
     ],
     "diferencias_a_tener_en_cuenta": [
       "Rutas de Windows con espacios y tildes: siempre pasar argumentos como arrays, nunca concatenar cadenas de shell.",
@@ -558,110 +1978,413 @@
       "Opcion de ventana distinta e icono distinto para no confundirlos.",
       "Historial de sesiones de IA separado del del trabajo."
     ],
-    "funciones_no_disponibles_en_local": ["panel de memoria de WSL", "estadisticas de contenedores si no hay Docker", "asistente de limpieza de volumenes si no hay Docker"]
+    "funciones_no_disponibles_en_local": [
+      "panel de memoria de WSL",
+      "estadisticas de contenedores si no hay Docker",
+      "asistente de limpieza de volumenes si no hay Docker"
+    ]
   },
-
   "almacenamiento_de_datos": {
     "windows": {
       "ruta_base": "%APPDATA%\\<nombre-ide>\\",
-      "estructura": ["profiles\\<id>\\settings.json", "profiles\\<id>\\keymap.json", "profiles\\<id>\\workspace-state.json", "profiles\\<id>\\sessions\\*.jsonl (metadatos propios)", "profiles\\<id>\\local-history\\", "logs\\ (rotados, 10 MB x 5)", "cache\\"],
+      "estructura": [
+        "profiles\\<id>\\settings.json",
+        "profiles\\<id>\\keymap.json",
+        "profiles\\<id>\\workspace-state.json",
+        "profiles\\<id>\\sessions\\*.jsonl (metadatos propios)",
+        "profiles\\<id>\\local-history\\",
+        "logs\\ (rotados, 10 MB x 5)",
+        "cache\\"
+      ],
       "secretos": "safeStorage de Electron, nunca en archivos de ajustes"
     },
     "wsl": {
       "ruta_base": "~/.ide/",
-      "estructura": ["ided/<version>/", "bin/rg", "run/ (socket y token)", "logs/"]
+      "estructura": [
+        "ided/<version>/",
+        "bin/rg",
+        "run/ (socket y token)",
+        "logs/"
+      ]
     },
     "sesiones_de_ia": "El historial real lo guarda Claude Code en ~/.claude/projects; el IDE solo guarda metadatos (titulo, pestana, reparto) y lo lee, sin duplicarlo.",
     "escritura": "Atomica (archivo temporal + rename) y con copia de seguridad del ultimo valido.",
     "migraciones": "Cada archivo lleva 'schemaVersion' y se migra al abrir."
   },
-
   "empaquetado_y_distribucion": {
-    "instalador": ["NSIS por usuario, sin administrador", "version portable en .zip", "icono, nombre y protocolo propios", "desinstalacion limpia (con opcion de conservar ajustes)"],
+    "instalador": [
+      "NSIS por usuario, sin administrador",
+      "version portable en .zip",
+      "icono, nombre y protocolo propios",
+      "desinstalacion limpia (con opcion de conservar ajustes)"
+    ],
     "firma": "Sin firma el SmartScreen avisara; opciones: firma con certificado propio de empresa o distribucion interna.",
     "actualizaciones": "Manuales por defecto (cargar nueva version); automaticas opcionales desde una URL o carpeta que el usuario configure; el servicio ided se actualiza solo con la app.",
     "tamano_objetivo": "instalador menor de 150 MB",
-    "dependencias_en_el_instalador": ["Electron", "Monaco (solo lenguajes necesarios)", "rg.exe", "ided.js y Node linux portable (opcional)"]
+    "dependencias_en_el_instalador": [
+      "Electron",
+      "Monaco (solo lenguajes necesarios)",
+      "rg.exe",
+      "ided.js y Node linux portable (opcional)"
+    ]
   },
-
   "calidad_y_pruebas": {
-    "unitarias": ["parsers de git (porcelain v2, log, diff, blame)", "parser de salida de rg --json", "traduccion de rutas", "detector de indentacion y fin de linea", "protocolo JSON-RPC y reconexion", "maquina de estados de sesiones de IA"],
-    "integracion": ["repos de git de prueba generados por script (ramas, conflictos, worktrees, submodulos)", "ided contra un WSL real y contra un directorio temporal", "docker con contenedores de prueba pequeños"],
-    "e2e": ["Playwright para Electron: abrir proyecto, buscar, editar, commit, merge con conflicto, lanzar gulp, crear sesion de IA simulada"],
-    "ia": ["motor simulado que reproduce transcripciones grabadas para probar la UI sin gastar tokens", "pruebas de compatibilidad con la version instalada del CLI de Claude"],
-    "rendimiento": ["bateria de benchmarks con los objetivos de latencia", "medicion de RAM en escenarios (3 sesiones, 8 proyectos, Docker activo)"],
-    "manual": ["lista de comprobacion antes de cada entrega: sin administrador, modo personal sin WSL, archivos con CRLF/BOM/ISO-8859-1 sin cambios al guardar, 100.000 archivos, WSL parado y reanudado"],
+    "unitarias": [
+      "parsers de git (porcelain v2, log, diff, blame)",
+      "parser de salida de rg --json",
+      "traduccion de rutas",
+      "detector de indentacion y fin de linea",
+      "protocolo JSON-RPC y reconexion",
+      "maquina de estados de sesiones de IA"
+    ],
+    "integracion": [
+      "repos de git de prueba generados por script (ramas, conflictos, worktrees, submodulos)",
+      "ided contra un WSL real y contra un directorio temporal",
+      "docker con contenedores de prueba pequeños"
+    ],
+    "e2e": [
+      "Playwright para Electron: abrir proyecto, buscar, editar, commit, merge con conflicto, lanzar gulp, crear sesion de IA simulada"
+    ],
+    "ia": [
+      "motor simulado que reproduce transcripciones grabadas para probar la UI sin gastar tokens",
+      "pruebas de compatibilidad con la version instalada del CLI de Claude"
+    ],
+    "rendimiento": [
+      "bateria de benchmarks con los objetivos de latencia",
+      "medicion de RAM en escenarios (3 sesiones, 8 proyectos, Docker activo)"
+    ],
+    "manual": [
+      "lista de comprobacion antes de cada entrega: sin administrador, modo personal sin WSL, archivos con CRLF/BOM/ISO-8859-1 sin cambios al guardar, 100.000 archivos, WSL parado y reanudado"
+    ],
     "criterio_de_hecho_global": "Una funcionalidad esta lista cuando funciona en ambos modos (o esta marcada como solo de uno), respeta los presupuestos de rendimiento y tiene prueba automatica o comprobacion manual escrita."
   },
-
   "fases_y_estimacion": {
     "nota": "Horas de trabajo efectivo mias, aproximadas, sin tus pruebas. El proveedor local se construye junto al de WSL en cada fase (suma ~15-20 %).",
     "fases": [
-      { "id": 0, "nombre": "Pruebas de concepto", "horas": "2-3", "contenido": ["conectar a WSL y desplegar ided", "streaming de eventos del CLI de Claude y reanudar sesion", "medir RAM real de Electron + Monaco"], "salida": "Confirmar presupuesto de memoria y viabilidad del motor de IA antes de seguir" },
-      { "id": 1, "nombre": "Base: editor, arbol, busqueda, ajustes", "horas": "3-4", "contenido": ["EDT-01..10, EDT-16", "TRE-01..06", "SRC-01..03, SRC-05", "SET-01", "KEY-01, KEY-03", "PRJ-01, 03, 06", "ided y LocalProvider basicos"], "salida": "Editar codigo con colores e indentacion exacta y buscar en todos los proyectos" },
-      { "id": 2, "nombre": "Git y merge", "horas": "4-5", "contenido": ["GIT-01..15, GIT-21", "EDT-13, EDT-14", "PRJ-02", "TRE-02"], "salida": "Commit, ramas, worktrees y resolver un merge completo con 3 paneles" },
-      { "id": 3, "nombre": "Ejecucion y Docker", "horas": "2-3", "contenido": ["RUN-01..09", "DCK-01..06, DCK-09", "SRC-07"], "salida": "Botones gulp y npx webpack, logs y memoria de contenedores" },
-      { "id": 4, "nombre": "IA", "horas": "6-8", "contenido": ["AI-01..16, AI-20, AI-22", "GIT-09, GIT-18"], "salida": "Sesiones y subagentes en pestañas con diffs y permisos" },
-      { "id": 5, "nombre": "Pulido y rendimiento", "horas": "3-4", "contenido": ["SET-02..04", "SRC-04", "EDT-11, 12, 15", "AI-17..19", "KEY-02, 04", "PRJ-04, 07", "temas, accesibilidad, instalador"], "salida": "Version 1.0 repartible" },
-      { "id": 6, "nombre": "Mejoras posteriores", "horas": "segun alcance", "contenido": "Ver seccion 'mejoras_posibles'", "salida": "Backlog priorizado" }
+      {
+        "id": 0,
+        "nombre": "Pruebas de concepto",
+        "horas": "3-4",
+        "contenido": [
+          "conectar a WSL y desplegar ided",
+          "streaming de eventos del CLI de Claude y reanudar sesion",
+          "medir RAM real de Electron + Monaco",
+          "comprobar en el CLI instalado --cloud, --teleport y --remote-control",
+          "permisos sin terminal: el host responde a las peticiones de permiso por stream-json",
+          "arrancar Docker en el entorno de nube y levantar un contenedor"
+        ],
+        "salida": "Confirmar presupuesto de memoria y viabilidad del motor de IA antes de seguir"
+      },
+      {
+        "id": 1,
+        "nombre": "Base: editor, arbol, busqueda, ajustes",
+        "horas": "3-4",
+        "contenido": [
+          "EDT-01..10, EDT-16",
+          "TRE-01..06",
+          "SRC-01..03, SRC-05",
+          "SET-01",
+          "KEY-01, KEY-03",
+          "PRJ-01, 03, 06",
+          "ided y LocalProvider basicos"
+        ],
+        "salida": "Editar codigo con colores e indentacion exacta y buscar en todos los proyectos"
+      },
+      {
+        "id": 2,
+        "nombre": "Git y merge",
+        "horas": "4-5",
+        "contenido": [
+          "GIT-01..15, GIT-21",
+          "EDT-13, EDT-14",
+          "PRJ-02",
+          "TRE-02"
+        ],
+        "salida": "Commit, ramas, worktrees y resolver un merge completo con 3 paneles"
+      },
+      {
+        "id": 3,
+        "nombre": "Ejecucion y Docker",
+        "horas": "2-3",
+        "contenido": [
+          "RUN-01..09",
+          "DCK-01..06, DCK-09",
+          "SRC-07"
+        ],
+        "salida": "Botones gulp y npx webpack, logs y memoria de contenedores"
+      },
+      {
+        "id": 4,
+        "nombre": "IA",
+        "horas": "8-10",
+        "contenido": [
+          "AI-01..16, AI-20, AI-22",
+          "GIT-09, GIT-18",
+          "AI-23..AI-26"
+        ],
+        "salida": "Sesiones y subagentes en pestañas con diffs y permisos"
+      },
+      {
+        "id": 5,
+        "nombre": "Pulido y rendimiento",
+        "horas": "3-4",
+        "contenido": [
+          "SET-02..04",
+          "SRC-04",
+          "EDT-11, 12, 15",
+          "AI-17..19",
+          "KEY-02, 04",
+          "PRJ-04, 07",
+          "temas, accesibilidad, instalador",
+          "AI-27"
+        ],
+        "salida": "Version 1.0 repartible"
+      },
+      {
+        "id": 6,
+        "nombre": "Mejoras posteriores",
+        "horas": "segun alcance",
+        "contenido": "Ver seccion 'mejoras_posibles'",
+        "salida": "Backlog priorizado"
+      }
     ],
-    "total_hasta_v1": "20-27 horas de trabajo mio (aprox. 2,5-3,5 dias completos con tus revisiones intercaladas)",
+    "total_hasta_v1": "23-31 horas de trabajo mio (aprox. 3-4 dias completos con tus revisiones intercaladas)",
     "v1_minima_util": "Fases 0-3 (editor, git, ejecucion y Docker) en aproximadamente 1,5-2 dias; la IA integrada se añade en la fase 4."
   },
-
   "mejoras_posibles": {
     "nota": "Backlog P2 ordenado por valor esperado segun como trabaja el usuario.",
     "alto_valor": [
-      { "id": "IMP-01", "nombre": "Panel SQL ligero", "desc": "Cliente para las bases de datos MySQL de Docker (puerto 3307): conexiones guardadas, editor, resultados virtualizados, exportar CSV, historial. Podria sustituir a DBeaver (460 MB).", "impacto": "libera RAM y evita cambiar de app" },
-      { "id": "IMP-02", "nombre": "Cliente HTTP", "desc": "Colecciones y variables de entorno, importar de Postman. Sustituye a Postman (2 GB en disco).", "impacto": "menos apps abiertas" },
-      { "id": "IMP-03", "nombre": "Depurador PHP (Xdebug)", "desc": "Cliente DAP con puntos de interrupcion, pila y variables, mapeo de rutas contenedor-WSL-Windows.", "impacto": "paridad con PhpStorm" },
-      { "id": "IMP-04", "nombre": "Ejecutor de tests con interfaz", "desc": "PHPUnit y Jest/Vitest con arbol de resultados, rerun de fallos y navegacion al error.", "impacto": "automatiza alltests.sh" },
-      { "id": "IMP-05", "nombre": "LSP PHP opcional", "desc": "Intelephense u otro por proyecto con control de RAM.", "impacto": "mejor autocompletado e ir a definicion" },
-      { "id": "IMP-06", "nombre": "Integracion con Teamwork", "desc": "Imputar horas y ver tareas desde el IDE (el usuario ya lo hace con IA en varias sesiones).", "impacto": "ahorra tiempo diario" },
-      { "id": "IMP-07", "nombre": "Pull requests y CI en el IDE", "desc": "Con gh: ver PR, comentarios, estado de checks y abrir el diff.", "impacto": "flujo de revision" }
+      {
+        "id": "IMP-01",
+        "nombre": "Panel SQL ligero",
+        "desc": "Cliente para las bases de datos MySQL de Docker (puerto 3307): conexiones guardadas, editor, resultados virtualizados, exportar CSV, historial. Podria sustituir a DBeaver (460 MB).",
+        "impacto": "libera RAM y evita cambiar de app"
+      },
+      {
+        "id": "IMP-02",
+        "nombre": "Cliente HTTP",
+        "desc": "Colecciones y variables de entorno, importar de Postman. Sustituye a Postman (2 GB en disco).",
+        "impacto": "menos apps abiertas"
+      },
+      {
+        "id": "IMP-03",
+        "nombre": "Depurador PHP (Xdebug)",
+        "desc": "Cliente DAP con puntos de interrupcion, pila y variables, mapeo de rutas contenedor-WSL-Windows.",
+        "impacto": "paridad con PhpStorm"
+      },
+      {
+        "id": "IMP-04",
+        "nombre": "Ejecutor de tests con interfaz",
+        "desc": "PHPUnit y Jest/Vitest con arbol de resultados, rerun de fallos y navegacion al error.",
+        "impacto": "automatiza alltests.sh"
+      },
+      {
+        "id": "IMP-05",
+        "nombre": "LSP PHP opcional",
+        "desc": "Intelephense u otro por proyecto con control de RAM.",
+        "impacto": "mejor autocompletado e ir a definicion"
+      },
+      {
+        "id": "IMP-06",
+        "nombre": "Integracion con Teamwork",
+        "desc": "Imputar horas y ver tareas desde el IDE (el usuario ya lo hace con IA en varias sesiones).",
+        "impacto": "ahorra tiempo diario"
+      },
+      {
+        "id": "IMP-07",
+        "nombre": "Pull requests y CI en el IDE",
+        "desc": "Con gh: ver PR, comentarios, estado de checks y abrir el diff.",
+        "impacto": "flujo de revision"
+      }
     ],
     "medio_valor": [
-      { "id": "IMP-08", "nombre": "Terminal integrada", "desc": "xterm.js con perfiles WSL/PowerShell." },
-      { "id": "IMP-09", "nombre": "Proveedor SSH", "desc": "Trabajar en un servidor remoto con el mismo contrato de WorkspaceProvider." },
-      { "id": "IMP-10", "nombre": "Visor de logs de aplicacion", "desc": "Seguir laravel.log y similares con filtros y resaltado." },
-      { "id": "IMP-11", "nombre": "Plantillas de sesion", "desc": "Crear una sesion con proyecto, rama/worktree, prompt, modelo y permisos predefinidos." },
-      { "id": "IMP-12", "nombre": "Difusion a varias sesiones", "desc": "Un mensaje a muchas sesiones y comparar." },
-      { "id": "IMP-13", "nombre": "Completado en linea con IA", "desc": "Sugerencias fantasma mientras se escribe, con motor configurable y limites de coste." },
-      { "id": "IMP-14", "nombre": "Mapa de dependencias y estructura", "desc": "Vista de clases PHP o modulos JS por regex/ctags." },
-      { "id": "IMP-15", "nombre": "Refactor basico", "desc": "Renombrar simbolo con vista previa por busqueda estructural." },
-      { "id": "IMP-16", "nombre": "Snippets y plantillas de archivo", "desc": "Editor de snippets y 'nuevo archivo desde plantilla'." },
-      { "id": "IMP-17", "nombre": "Gestor de tareas TODO", "desc": "Panel con TODO/FIXME del proyecto." },
-      { "id": "IMP-18", "nombre": "Marcadores y notas en codigo", "desc": "Marcadores con atajo y lista." },
-      { "id": "IMP-19", "nombre": "Compartir sesion", "desc": "Exportar una sesion a Markdown/HTML para pasar a un compañero." }
+      {
+        "id": "IMP-08",
+        "nombre": "Terminal integrada",
+        "desc": "xterm.js con perfiles WSL/PowerShell."
+      },
+      {
+        "id": "IMP-09",
+        "nombre": "Proveedor SSH",
+        "desc": "Trabajar en un servidor remoto con el mismo contrato de WorkspaceProvider."
+      },
+      {
+        "id": "IMP-10",
+        "nombre": "Visor de logs de aplicacion",
+        "desc": "Seguir laravel.log y similares con filtros y resaltado."
+      },
+      {
+        "id": "IMP-11",
+        "nombre": "Plantillas de sesion",
+        "desc": "Crear una sesion con proyecto, rama/worktree, prompt, modelo y permisos predefinidos."
+      },
+      {
+        "id": "IMP-12",
+        "nombre": "Difusion a varias sesiones",
+        "desc": "Un mensaje a muchas sesiones y comparar."
+      },
+      {
+        "id": "IMP-13",
+        "nombre": "Completado en linea con IA",
+        "desc": "Sugerencias fantasma mientras se escribe, con motor configurable y limites de coste."
+      },
+      {
+        "id": "IMP-14",
+        "nombre": "Mapa de dependencias y estructura",
+        "desc": "Vista de clases PHP o modulos JS por regex/ctags."
+      },
+      {
+        "id": "IMP-15",
+        "nombre": "Refactor basico",
+        "desc": "Renombrar simbolo con vista previa por busqueda estructural."
+      },
+      {
+        "id": "IMP-16",
+        "nombre": "Snippets y plantillas de archivo",
+        "desc": "Editor de snippets y 'nuevo archivo desde plantilla'."
+      },
+      {
+        "id": "IMP-17",
+        "nombre": "Gestor de tareas TODO",
+        "desc": "Panel con TODO/FIXME del proyecto."
+      },
+      {
+        "id": "IMP-18",
+        "nombre": "Marcadores y notas en codigo",
+        "desc": "Marcadores con atajo y lista."
+      },
+      {
+        "id": "IMP-19",
+        "nombre": "Compartir sesion",
+        "desc": "Exportar una sesion a Markdown/HTML para pasar a un compañero."
+      }
     ],
     "plataforma_y_extensibilidad": [
-      { "id": "IMP-20", "nombre": "API de extensiones", "desc": "Acciones, paneles y proveedores definidos en JSON/TypeScript, con permisos explicitos." },
-      { "id": "IMP-21", "nombre": "Macos y Linux como anfitrion", "desc": "LocalProvider ya es independiente de Windows; faltaria empaquetado y pruebas." },
-      { "id": "IMP-22", "nombre": "Sincronizacion de ajustes", "desc": "Entre equipos mediante una carpeta o repo privado elegido por el usuario." },
-      { "id": "IMP-23", "nombre": "Dos ventanas / multimonitor", "desc": "Separar el centro de mando o una sesion a otra ventana." }
+      {
+        "id": "IMP-20",
+        "nombre": "API de extensiones",
+        "desc": "Acciones, paneles y proveedores definidos en JSON/TypeScript, con permisos explicitos."
+      },
+      {
+        "id": "IMP-21",
+        "nombre": "Macos y Linux como anfitrion",
+        "desc": "LocalProvider ya es independiente de Windows; faltaria empaquetado y pruebas."
+      },
+      {
+        "id": "IMP-22",
+        "nombre": "Sincronizacion de ajustes",
+        "desc": "Entre equipos mediante una carpeta o repo privado elegido por el usuario."
+      },
+      {
+        "id": "IMP-23",
+        "nombre": "Dos ventanas / multimonitor",
+        "desc": "Separar el centro de mando o una sesion a otra ventana."
+      }
     ],
     "rendimiento_y_entorno": [
-      { "id": "IMP-24", "nombre": "Asistente de optimizacion del equipo", "desc": "Muestra RAM libre, plan de energia, arranque de Windows, espacio de disco y limites de WSL con recomendaciones accionables; solo hace cambios con permiso." },
-      { "id": "IMP-25", "nombre": "Limpieza segura de Docker y WSL", "desc": "Lo aprendido aqui: mostrar el espacio realmente recuperable (capas compartidas), proteger volumenes con datos y avisar de que compactar el disco requiere administrador." },
-      { "id": "IMP-26", "nombre": "Modo de bajo consumo", "desc": "Con RAM justa: sesiones al minimo, sin minimapa, sin vistas previas y vigilantes reducidos, activable con un clic o automatico." }
+      {
+        "id": "IMP-24",
+        "nombre": "Asistente de optimizacion del equipo",
+        "desc": "Muestra RAM libre, plan de energia, arranque de Windows, espacio de disco y limites de WSL con recomendaciones accionables; solo hace cambios con permiso."
+      },
+      {
+        "id": "IMP-25",
+        "nombre": "Limpieza segura de Docker y WSL",
+        "desc": "Lo aprendido aqui: mostrar el espacio realmente recuperable (capas compartidas), proteger volumenes con datos y avisar de que compactar el disco requiere administrador."
+      },
+      {
+        "id": "IMP-26",
+        "nombre": "Modo de bajo consumo",
+        "desc": "Con RAM justa: sesiones al minimo, sin minimapa, sin vistas previas y vigilantes reducidos, activable con un clic o automatico."
+      }
     ]
   },
-
   "riesgos": [
-    { "id": "R1", "riesgo": "El formato de eventos del CLI de Claude cambia entre versiones", "impacto": "alto", "mitigacion": "Capa AiEngine aislada, pruebas con transcripciones grabadas, fijar y comprobar la version minima soportada, degradar a vista simple si hay campos desconocidos." },
-    { "id": "R2", "riesgo": "La RAM de WSL se agota por sesiones de IA mas Docker", "impacto": "alto", "mitigacion": "Tope de sesiones vivas, reposo de inactivas, vigilante de memoria con avisos, mostrar presupuesto en pantalla." },
-    { "id": "R3", "riesgo": "Electron + Monaco supera 500 MB", "impacto": "medio", "mitigacion": "Fase 0 mide antes de construir; carga diferida, limite de modelos, modo de bajo consumo; plan B: Tauri solo para el shell si fuese imprescindible." },
-    { "id": "R4", "riesgo": "El editor de merge de 3 paneles es complejo", "impacto": "medio", "mitigacion": "Empezar con un diff de 3 vias sobre el diff editor de Monaco y acciones por bloque; probar con repos de conflictos generados." },
-    { "id": "R5", "riesgo": "Sin la inteligencia de PHP de PhpStorm la gente echa de menos refactor y 'encontrar usos'", "impacto": "medio", "mitigacion": "Busqueda rapida, la IA para refactors, LSP opcional en mejora IMP-05; dejarlo claro desde el inicio." },
-    { "id": "R6", "riesgo": "Autenticacion y condiciones de uso del motor de IA", "impacto": "medio", "mitigacion": "Solo usar el CLI oficial de Claude Code ya instalado, con la sesion del propio usuario; sin API keys; nunca extraer, copiar ni reenviar tokens; revisar condiciones antes de distribuir a otras personas." },
-    { "id": "R7", "riesgo": "ESET o politicas de la empresa ralentizan o bloquean WSL y el servicio local", "impacto": "medio", "mitigacion": "Documentar exclusiones, avisar de procesos bloqueados, no depender de nada que requiera administrador." },
-    { "id": "R8", "riesgo": "Codificaciones y fines de linea mezclados corrompen archivos al guardar", "impacto": "alto", "mitigacion": "Preservar bytes: detectar y conservar BOM, CRLF/LF y codificacion; pruebas de ida y vuelta binaria." },
-    { "id": "R9", "riesgo": "Los nombres con tildes o espacios fallan al cruzar wsl.exe", "impacto": "medio", "mitigacion": "Argumentos por stdin en JSON, nunca por linea de comandos; pruebas con rutas dificiles." },
-    { "id": "R10", "riesgo": "Alcance demasiado grande para una sola version", "impacto": "alto", "mitigacion": "Prioridades P0/P1/P2 y fases con salida utilizable en cada una; v1 minima util tras la fase 3." },
-    { "id": "R11", "riesgo": "Sin administrador no se pueden instalar ciertas cosas", "impacto": "bajo", "mitigacion": "Todo se instala por usuario; lo que necesite administrador se documenta y se sugiere, no se hace." },
-    { "id": "R12", "riesgo": "Perdida de datos por acciones destructivas de git o Docker", "impacto": "alto", "mitigacion": "Confirmaciones con vista de lo que se perdera, reflog visible, papelera en lugar de borrado, copia de recuperacion del editor." }
+    {
+      "id": "R1",
+      "riesgo": "El formato de eventos del CLI de Claude cambia entre versiones",
+      "impacto": "alto",
+      "mitigacion": "Capa AiEngine aislada, pruebas con transcripciones grabadas, fijar y comprobar la version minima soportada, degradar a vista simple si hay campos desconocidos."
+    },
+    {
+      "id": "R2",
+      "riesgo": "La RAM de WSL se agota por sesiones de IA mas Docker",
+      "impacto": "alto",
+      "mitigacion": "Tope de sesiones vivas, reposo de inactivas, vigilante de memoria con avisos, mostrar presupuesto en pantalla."
+    },
+    {
+      "id": "R3",
+      "riesgo": "Electron + Monaco supera 500 MB",
+      "impacto": "medio",
+      "mitigacion": "Fase 0 mide antes de construir; carga diferida, limite de modelos, modo de bajo consumo; plan B: Tauri solo para el shell si fuese imprescindible."
+    },
+    {
+      "id": "R4",
+      "riesgo": "El editor de merge de 3 paneles es complejo",
+      "impacto": "medio",
+      "mitigacion": "Empezar con un diff de 3 vias sobre el diff editor de Monaco y acciones por bloque; probar con repos de conflictos generados."
+    },
+    {
+      "id": "R5",
+      "riesgo": "Sin la inteligencia de PHP de PhpStorm la gente echa de menos refactor y 'encontrar usos'",
+      "impacto": "medio",
+      "mitigacion": "Busqueda rapida, la IA para refactors, LSP opcional en mejora IMP-05; dejarlo claro desde el inicio."
+    },
+    {
+      "id": "R6",
+      "riesgo": "Autenticacion y condiciones de uso del motor de IA",
+      "impacto": "medio",
+      "mitigacion": "Solo usar el CLI oficial de Claude Code ya instalado, con la sesion del propio usuario; sin API keys; nunca extraer, copiar ni reenviar tokens; revisar condiciones antes de distribuir a otras personas."
+    },
+    {
+      "id": "R7",
+      "riesgo": "ESET o politicas de la empresa ralentizan o bloquean WSL y el servicio local",
+      "impacto": "medio",
+      "mitigacion": "Documentar exclusiones, avisar de procesos bloqueados, no depender de nada que requiera administrador."
+    },
+    {
+      "id": "R8",
+      "riesgo": "Codificaciones y fines de linea mezclados corrompen archivos al guardar",
+      "impacto": "alto",
+      "mitigacion": "Preservar bytes: detectar y conservar BOM, CRLF/LF y codificacion; pruebas de ida y vuelta binaria."
+    },
+    {
+      "id": "R9",
+      "riesgo": "Los nombres con tildes o espacios fallan al cruzar wsl.exe",
+      "impacto": "medio",
+      "mitigacion": "Argumentos por stdin en JSON, nunca por linea de comandos; pruebas con rutas dificiles."
+    },
+    {
+      "id": "R10",
+      "riesgo": "Alcance demasiado grande para una sola version",
+      "impacto": "alto",
+      "mitigacion": "Prioridades P0/P1/P2 y fases con salida utilizable en cada una; v1 minima util tras la fase 3."
+    },
+    {
+      "id": "R11",
+      "riesgo": "Sin administrador no se pueden instalar ciertas cosas",
+      "impacto": "bajo",
+      "mitigacion": "Todo se instala por usuario; lo que necesite administrador se documenta y se sugiere, no se hace."
+    },
+    {
+      "id": "R12",
+      "riesgo": "Perdida de datos por acciones destructivas de git o Docker",
+      "impacto": "alto",
+      "mitigacion": "Confirmaciones con vista de lo que se perdera, reflog visible, papelera en lugar de borrado, copia de recuperacion del editor."
+    },
+    {
+      "id": "R13",
+      "riesgo": "Los flags --cloud y --teleport cambian o dejan de existir",
+      "impacto": "medio",
+      "mitigacion": "Todo el traspaso pasa por un unico modulo (ubicacion) con pruebas; la version minima del CLI se comprueba al arrancar."
+    },
+    {
+      "id": "R14",
+      "riesgo": "Una sesion funciona en el PC y falla en la nube",
+      "impacto": "medio",
+      "mitigacion": "Comprobador de paridad (AI-27) y script de arranque del entorno por proyecto."
+    }
   ],
-
   "decisiones": {
     "tomadas_por_el_usuario": [
       "Debe poder verse codigo con colores, indentaciones, tabs y atajos de teclado como en PhpStorm.",
@@ -671,32 +2394,159 @@
       "Una pestaña por sesion con dos caras (IA y Codigo).",
       "Debe existir la opcion de trabajar sin WSL para uso personal.",
       "No habra API de Claude: el IDE usa Claude (Claude Code) tal como esta instalado en el equipo, con su sesion ya iniciada.",
-      "El nombre debe ser japones y relacionado con gestion (resultado: Kanri)."
+      "El nombre debe ser japones y relacionado con gestion (resultado: Kanri).",
+      "Se debe poder trabajar tanto en el PC como en la nube de Claude, y usarlo desde el movil sin tener el PC encendido.",
+      "Durante la fase 0 el codigo vive en la rama 'kanri' del repositorio actual del usuario."
     ],
     "propuestas_de_claude_aceptadas_en_la_conversacion": [
       "Reparto ajustable IA | Mixto | Codigo (opcion 2) con atajos y cajon inferior plegable para Git, Docker y Run.",
       "Electron + Monaco en Windows y servicio en WSL (camino 1)."
     ],
     "pendientes_de_decidir": [
-      { "id": "D1", "pregunta": "Nombre del IDE", "estado": "resuelta", "resolucion": "Kanri (管理), 'gestion' en japones. El usuario pidio un nombre japones relacionado con gestion; el nombre concreto lo propone Claude y puede cambiarse (alternativas en meta.nombre_alternativas)." },
-      { "id": "D2", "pregunta": "Atajos de modos IA/Mixto/Codigo", "propuesta": "Ctrl+Alt+1/2/3 en lugar de Ctrl+J/K/L porque chocan con PhpStorm (Ctrl+K = commit, Ctrl+L, Ctrl+J = plantillas en vivo)" },
-      { "id": "D3", "pregunta": "Atajo del centro de mando", "propuesta": "Ctrl+Shift+M, dejando Ctrl+Shift+A para la paleta de comandos como en PhpStorm" },
-      { "id": "D4", "pregunta": "Instalar ripgrep en WSL", "propuesta": "binario estatico en ~/.ide/bin sin sudo, en lugar de 'apt install ripgrep'" },
-      { "id": "D5", "pregunta": "Motor de IA del perfil personal", "estado": "resuelta", "resolucion": "El usuario indica que no habra API de Claude: se usa el Claude instalado en el equipo." },
-      { "id": "D6", "pregunta": "Tope de sesiones vivas por defecto", "propuesta": "3 con la RAM actual; subir cuando se libere memoria" },
-      { "id": "D7", "pregunta": "Tema por defecto", "propuesta": "oscuro-darcula" },
-      { "id": "D8", "pregunta": "Auto-actualizaciones", "propuesta": "manuales por defecto" },
-      { "id": "D9", "pregunta": "Panel SQL y cliente HTTP en v1 o despues", "propuesta": "despues (IMP-01, IMP-02), tras la fase 5" },
-      { "id": "D10", "pregunta": "Seguir al agente en el editor por defecto", "propuesta": "solo marcar la pestaña; abrir el archivo automaticamente es opcional" }
+      {
+        "id": "D1",
+        "pregunta": "Nombre del IDE",
+        "estado": "resuelta",
+        "resolucion": "Kanri (管理), 'gestion' en japones. El usuario pidio un nombre japones relacionado con gestion; el nombre concreto lo propone Claude y puede cambiarse (alternativas en meta.nombre_alternativas)."
+      },
+      {
+        "id": "D2",
+        "pregunta": "Atajos de modos IA/Mixto/Codigo",
+        "propuesta": "Ctrl+Alt+1/2/3 en lugar de Ctrl+J/K/L porque chocan con PhpStorm (Ctrl+K = commit, Ctrl+L, Ctrl+J = plantillas en vivo)",
+        "estado": "resuelta",
+        "resolucion": "Ctrl+Shift+1/2/3. Ctrl+Alt+numero no sirve en teclado espanol porque es AltGr (| @ #)."
+      },
+      {
+        "id": "D3",
+        "pregunta": "Atajo del centro de mando",
+        "propuesta": "Ctrl+Shift+M, dejando Ctrl+Shift+A para la paleta de comandos como en PhpStorm",
+        "estado": "resuelta",
+        "resolucion": "Ctrl+Shift+M para el centro de mando; Ctrl+Shift+A queda para la paleta, como en PhpStorm."
+      },
+      {
+        "id": "D4",
+        "pregunta": "Instalar ripgrep en WSL",
+        "propuesta": "binario estatico en ~/.ide/bin sin sudo, en lugar de 'apt install ripgrep'",
+        "estado": "resuelta",
+        "resolucion": "Binario estatico en ~/.ide/bin sin sudo, con checksum."
+      },
+      {
+        "id": "D5",
+        "pregunta": "Motor de IA del perfil personal",
+        "estado": "resuelta",
+        "resolucion": "El usuario indica que no habra API de Claude: se usa el Claude instalado en el equipo."
+      },
+      {
+        "id": "D6",
+        "pregunta": "Tope de sesiones vivas por defecto",
+        "propuesta": "3 con la RAM actual; subir cuando se libere memoria",
+        "estado": "resuelta",
+        "resolucion": "3 sesiones vivas en el PC. Las sesiones en la nube no cuentan: no gastan RAM del PC."
+      },
+      {
+        "id": "D7",
+        "pregunta": "Tema por defecto",
+        "propuesta": "oscuro-darcula",
+        "estado": "resuelta",
+        "resolucion": "oscuro-darcula."
+      },
+      {
+        "id": "D8",
+        "pregunta": "Auto-actualizaciones",
+        "propuesta": "manuales por defecto",
+        "estado": "resuelta",
+        "resolucion": "Manuales por defecto."
+      },
+      {
+        "id": "D9",
+        "pregunta": "Panel SQL y cliente HTTP en v1 o despues",
+        "propuesta": "despues (IMP-01, IMP-02), tras la fase 5",
+        "estado": "resuelta",
+        "resolucion": "Despues de la fase 5 (IMP-01, IMP-02)."
+      },
+      {
+        "id": "D10",
+        "pregunta": "Seguir al agente en el editor por defecto",
+        "propuesta": "solo marcar la pestaña; abrir el archivo automaticamente es opcional",
+        "estado": "resuelta",
+        "resolucion": "Solo marcar la pestana; abrir el archivo automaticamente es opcional."
+      },
+      {
+        "id": "D11",
+        "pregunta": "Repositorio definitivo de Kanri",
+        "propuesta": "Repositorio propio cuando pase la fase 0; mientras, rama 'kanri' de proyecto-votaciones."
+      }
     ]
   },
-
   "glosario": {
     "ided": "Servicio Node ligero que corre dentro de WSL y hace de motor para la interfaz.",
     "WorkspaceProvider": "Interfaz que oculta si las operaciones corren en WSL o en Windows.",
     "perfil": "Conjunto de modo, ajustes, rutas y sesiones; hay uno de trabajo y uno personal.",
     "cara IA / cara Codigo": "Las dos vistas de una misma pestaña de sesion.",
     "worktree": "Copia de trabajo adicional de un repositorio git con su propia rama.",
-    "OOM / codigo 137": "Un proceso se termino porque el sistema se quedo sin memoria."
+    "OOM / codigo 137": "Un proceso se termino porque el sistema se quedo sin memoria.",
+    "ubicacion": "Donde corre una sesion de IA: 'pc' o 'nube'.",
+    "traspaso": "Mover una sesion de una ubicacion a otra llevando la rama de git y un resumen.",
+    "Remote Control": "Funcion de Claude Code que hace visible una sesion del PC en la app de Claude."
+  },
+  "ejecucion_hibrida": {
+    "descripcion": "Cada sesion de IA tiene una ubicacion: 'pc' (Claude Code en el equipo, en WSL o en Windows) o 'nube' (sesion de Claude Code en la nube de Claude). Lo que viaja entre ubicaciones es la rama de git mas un resumen de la sesion.",
+    "ubicaciones": [
+      {
+        "id": "pc",
+        "como_se_lanza": "claude con stream-json (ver motor_ia) en la carpeta del proyecto",
+        "movil": "Opcional: arrancar con --remote-control <nombre> para verla y dirigirla desde la app de Claude mientras el PC este encendido",
+        "ve": "WSL, Docker local, base de datos local, .env locales",
+        "cuenta_para_el_tope": true
+      },
+      {
+        "id": "nube",
+        "como_se_lanza": "claude --cloud \"<descripcion>\" desde la carpeta del proyecto (el repo tiene que estar en GitHub y la rama subida)",
+        "movil": "Siempre visible en la app de Claude, con el PC apagado",
+        "ve": "Solo lo que hay en el repositorio mas el entorno de nube configurado (script de arranque, secretos)",
+        "cuenta_para_el_tope": false
+      }
+    ],
+    "traspasos": {
+      "pc_a_nube": [
+        "Si hay cambios sin commit: commit 'WIP: traspaso a la nube' en la rama de la sesion (nunca en main), previa confirmacion.",
+        "git push -u origin <rama>.",
+        "Resumen de la sesion: objetivo, lo hecho, lo pendiente y archivos tocados; el usuario lo puede editar antes de enviar.",
+        "claude --cloud \"<resumen>\" con la rama indicada en el resumen.",
+        "La sesion local se duerme y queda enlazada a la de la nube (no se borra)."
+      ],
+      "nube_a_pc": [
+        "git fetch de la rama de la sesion.",
+        "Si la carpeta local tiene cambios sin guardar: ofrecer stash o un worktree nuevo; nunca sobrescribir.",
+        "claude --teleport <id_sesion> en la carpeta del proyecto para seguir la conversacion en local.",
+        "El editor abre el diff de lo que hizo la nube."
+      ],
+      "al_cerrar_kanri_o_apagar": "Si hay sesiones del PC trabajando, Kanri ofrece pasarlas a la nube en lugar de cortarlas."
+    },
+    "movil": {
+      "decision": "App oficial de Claude. Kanri no tiene app movil propia.",
+      "motivo": "Ya cubre lanzar sesiones, aprobar permisos, ver diffs, commit y PR, con o sin PC encendido.",
+      "descartado": "Kanri Remoto (PWA servida por el PC, emparejada por QR): obliga a tener el PC encendido."
+    },
+    "paridad_de_entorno": {
+      "objetivo": "Que una sesion funcione igual en el PC y en la nube.",
+      "requisitos_por_proyecto": [
+        "docker compose dentro del repositorio",
+        "migraciones y datos de prueba (seeds): la nube no ve la base de datos local",
+        "secretos guardados en los dos sitios: en el PC en el almacen seguro, en la nube como secretos del entorno; nunca en el repo",
+        "script de arranque del entorno de nube (plantilla en entorno/nube-setup.sh)"
+      ],
+      "comprobado_en_fase_0": [
+        "El contenedor de nube trae docker y docker compose; el servicio no viene arrancado pero se puede arrancar.",
+        "Docker Hub responde 429 a descargas anonimas desde la nube; mirror.gcr.io funciona como espejo.",
+        "Recursos del contenedor: 4 nucleos y 15 GB de RAM."
+      ],
+      "asistente": "Kanri revisa cada proyecto y marca lo que rompe la paridad (.env sin versionar, servicios sin compose, sin seeds)."
+    },
+    "limitaciones": [
+      "El contenedor de nube es efimero: lo que no se sube a GitHub se pierde.",
+      "La nube no ve WSL, ni la base de datos local, ni herramientas instaladas a mano.",
+      "Si el codigo es del trabajo, hay que confirmar que se puede trabajar en la nube de Claude."
+    ]
   }
 }
