@@ -1,0 +1,20 @@
+{
+  "name": "kanri",
+  "version": "0.0.0",
+  "private": true,
+  "description": "IDE para trabajar con sesiones de Claude Code en el PC o en la nube",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --test --test-reporter=spec \"test/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm test",
+    "grabar": "node herramientas/grabar-transcripcion.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^5.9.3"
+  }
+}
