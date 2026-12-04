@@ -1873,7 +1873,16 @@
         "tema": "Disco C:",
         "detalle": "Dejar mas de 25 GB libres mejora la escritura del SSD."
       }
-    ]
+    ],
+    "medido_en_fase_0": {
+      "plataforma": "Linux (entorno de nube), Electron 45.6.1, Monaco 0.58.0 completo; repetir en Windows",
+      "pss_mb": {
+        "ventana_vacia": 259,
+        "monaco_1_archivo": 351,
+        "monaco_8_archivos_y_diff": 375
+      },
+      "conclusion": "Cabe en ~450 MB con poco margen; cargar solo los lenguajes abiertos y vigilar la RAM desde la fase 1."
+    }
   },
   "motor_ia": {
     "descripcion": "El IDE no incluye ni llama a ninguna API de IA. Lanza el Claude Code que ya existe en el equipo y habla con el por su salida estructurada (stream-json), igual que lo hace la app de escritorio.",
@@ -1906,9 +1915,17 @@
     "concurrencia_con_la_app_de_escritorio": "Si una sesion esta viva en otro proceso (app de escritorio), el IDE lo detecta y muestra la sesion en solo lectura o pide reanudarla aqui, para evitar escrituras simultaneas sobre el mismo historial.",
     "compatibilidad": "Capa 'AiEngine' aislada: si cambia el formato de eventos del CLI se ajusta en un unico sitio; pruebas con transcripciones grabadas (ver calidad_y_pruebas).",
     "pendiente_de_verificar_en_fase_0": [
-      "ruta exacta y version del binario que trae la app de escritorio",
-      "que flags de stream-json y reanudacion estan disponibles en la version instalada",
-      "comportamiento de permisos sin terminal interactiva"
+      "ruta exacta y version del binario que trae la app de escritorio (en el PC del usuario)",
+      "si --cloud usa la rama actual o la principal",
+      "como hacer visible en el movil una sesion lanzada con -p (Remote Control)"
+    ],
+    "version_minima_del_cli": "2.1.336 (la probada en la fase 0)",
+    "verificado_en_fase_0": [
+      "Flags: -p --input-format stream-json --output-format stream-json --verbose --include-partial-messages --permission-prompts host --permission-prompt-tool stdio.",
+      "Permisos sin terminal: control_request can_use_tool y respuesta control_response allow/deny.",
+      "Reanudar con --resume <id>: mismo id y memoria de la conversacion.",
+      "La entrada no se puede cerrar antes del 'result': los permisos fallan con 'Stream closed'.",
+      "Existen --cloud, --teleport y --remote-control (este ultimo solo en sesiones interactivas)."
     ]
   },
   "integracion_wsl": {
@@ -2073,7 +2090,8 @@
           "permisos sin terminal: el host responde a las peticiones de permiso por stream-json",
           "arrancar Docker en el entorno de nube y levantar un contenedor"
         ],
-        "salida": "Confirmar presupuesto de memoria y viabilidad del motor de IA antes de seguir"
+        "salida": "Confirmar presupuesto de memoria y viabilidad del motor de IA antes de seguir",
+        "estado": "hecha en la nube; falta repetir la medida de RAM y probar WSL en el PC"
       },
       {
         "id": 1,

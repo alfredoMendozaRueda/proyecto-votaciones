@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:; font-src 'self' data:">
+<title>Kanri · medir RAM</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #1e1f22; color: #c9ccd3; font: 13px system-ui, sans-serif; }
+  body { display: grid; grid-template-rows: 36px 1fr; }
+  header { display: flex; align-items: center; padding: 0 12px; border-bottom: 1px solid #2a2c31; }
+  #editor { min-height: 0; }
+</style>
+</head>
+<body>
+<header>Kanri · <span id="escenario"></span></header>
+<div id="editor"></div>
+<script>
+  const escenario = new URLSearchParams(location.search).get('escenario') || 'vacia';
+  document.getElementById('escenario').textContent = escenario;
+  let marcarListo;
+  window.listo = new Promise((r) => (marcarListo = r));
+
+  function archivoPhp(n, lineas) {
+    const partes = [`<?php\n\nnamespace App\\Pagos;\n\nfinal class Cobro${n}\n{`];
+    for (let i = 0; partes.length < lineas; i++) {
+      partes.push(
+        `    public function importe${i}(array $linea): float`,
+        `    {`,
+        `        $base = (float) ($linea['base'] ?? 0); // ${i}`,
+        `        return round($base * (1 + self::IVA[$linea['tipo']] ?? 0.21), 2);`,
+        `    }`,
+        ``,
+      );
+    }
+    partes.push('}');
+    return partes.join('\n');
+  }
+
+  if (escenario === 'vacia') {
+    marcarListo(true);
+  } else {
+    const s = document.createElement('script');
+    s.src = 'node_modules/monaco-editor/min/vs/loader.js';
+    s.onload = () => {
+      require.config({ paths: { vs: 'node_modules/monaco-editor/min/vs' } });
+      require(['vs/editor/editor.main'], () => {
+        const opciones = { theme: 'vs-dark', automaticLayout: true, minimap: { enabled: true }, fontSize: 13 };
+        const el = document.getElementById('editor');
+        if (escenario === 'monaco') {
+          monaco.editor.create(el, { ...opciones, value: archivoPhp(0, 2000), language: 'php' });
+        } else {
+          const modelos = Array.from({ length: 8 }, (_, i) =>
+            monaco.editor.createModel(archivoPhp(i, 2000), 'php', monaco.Uri.parse(`file:///proyecto/Cobro${i}.php`)));
+          const diff = monaco.editor.createDiffEditor(el, { ...opciones, renderSideBySide: true });
+          const modificado = monaco.editor.createModel(archivoPhp(0, 2000).replace(/0\.21/g, '0.10'), 'php');
+          diff.setModel({ original: modelos[0], modified: modificado });
+        }
+        requestAnimationFrame(() => marcarListo(true));
+      });
+    };
+    document.body.appendChild(s);
+  }
+</script>
+</body>
+</html>

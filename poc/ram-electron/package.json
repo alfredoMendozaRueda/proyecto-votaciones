@@ -1,0 +1,13 @@
+{
+  "name": "kanri-poc-ram-electron",
+  "private": true,
+  "type": "module",
+  "main": "main.mjs",
+  "scripts": {
+    "medir": "electron . --no-sandbox"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "monaco-editor": "^0.58.0"
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "fecha": "2026-12-04T10:52:26.401Z",
+  "plataforma": "linux-x64",
+  "electron": "45.6.1",
+  "chrome": "156.0.8078.129",
+  "nota": "workingSetSize por proceso (RSS en Linux). En Windows mirar también privadoMb.",
+  "resultados": [
+    {
+      "escenario": "vacia",
+      "totalMb": 476,
+      "totalPssMb": 259,
+      "totalUssMb": 170,
+      "heapJsRendererMb": 10,
+      "procesos": [
+        {
+          "tipo": "Browser",
+          "nombre": "",
+          "mb": 156,
+          "privadoMb": null,
+          "pssMb": 89,
+          "ussMb": 62
+        },
+        {
+          "tipo": "GPU",
+          "nombre": "GPU",
+          "mb": 144,
+          "privadoMb": null,
+          "pssMb": 95,
+          "ussMb": 73
+        },
+        {
+          "tipo": "Utility",
+          "nombre": "Network Service",
+          "mb": 82,
+          "privadoMb": null,
+          "pssMb": 29,
+          "ussMb": 13
+        },
+        {
+          "tipo": "Tab",
+          "nombre": "",
+          "mb": 94,
+          "privadoMb": null,
+          "pssMb": 46,
+          "ussMb": 22
+        }
+      ]
+    },
+    {
+      "escenario": "monaco",
+      "totalMb": 589,
+      "totalPssMb": 351,
+      "totalUssMb": 246,
+      "heapJsRendererMb": 23,
+      "procesos": [
+        {
+          "tipo": "Browser",
+          "nombre": "",
+          "mb": 159,
+          "privadoMb": null,
+          "pssMb": 87,
+          "ussMb": 56
+        },
+        {
+          "tipo": "GPU",
+          "nombre": "GPU",
+          "mb": 154,
+          "privadoMb": null,
+          "pssMb": 100,
+          "ussMb": 73
+        },
+        {
+          "tipo": "Utility",
+          "nombre": "Network Service",
+          "mb": 82,
+          "privadoMb": null,
+          "pssMb": 28,
+          "ussMb": 13
+        },
+        {
+          "tipo": "Tab",
+          "nombre": "",
+          "mb": 194,
+          "privadoMb": null,
+          "pssMb": 136,
+          "ussMb": 104
+        }
+      ]
+    },
+    {
+      "escenario": "completo",
+      "totalMb": 619,
+      "totalPssMb": 375,
+      "totalUssMb": 263,
+      "heapJsRendererMb": 22,
+      "procesos": [
+        {
+          "tipo": "Browser",
+          "nombre": "",
+          "mb": 160,
+          "privadoMb": null,
+          "pssMb": 88,
+          "ussMb": 56
+        },
+        {
+          "tipo": "GPU",
+          "nombre": "GPU",
+          "mb": 160,
+          "privadoMb": null,
+          "pssMb": 103,
+          "ussMb": 73
+        },
+        {
+          "tipo": "Utility",
+          "nombre": "Network Service",
+          "mb": 82,
+          "privadoMb": null,
+          "pssMb": 28,
+          "ussMb": 13
+        },
+        {
+          "tipo": "Tab",
+          "nombre": "",
+          "mb": 217,
+          "privadoMb": null,
+          "pssMb": 156,
+          "ussMb": 121
+        }
+      ]
+    }
+  ]
+}
